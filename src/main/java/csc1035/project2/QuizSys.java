@@ -20,10 +20,10 @@ public class QuizSys {
     }
 
     public void updateQuestion(Question question){
-        List<Question> question =
+        ArrayList<Question> questions = new ArrayList<>();
                 questionByTopic.get(question.getTopic());
-        for (int i = 0; i < questions.size()); i++) {
-            if (questions.get(i).getId()== question.getId()){
+        for (int i = 0; i < questions.size(); i++) {
+            if (questions.get(i)== question.getId()){
                 questions.set(i,question);
                 break;
             }
