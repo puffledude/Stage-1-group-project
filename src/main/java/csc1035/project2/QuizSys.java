@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Hashmap;
 import java.util.List;
-import jva.util.Map;
+import java.util.Map;
 import java.util.Scanner;
 
 public class QuizSys {
