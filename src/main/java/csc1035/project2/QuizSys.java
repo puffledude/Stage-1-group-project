@@ -1,7 +1,9 @@
+package csc1035.project2;
+
 import java.util.ArrayList;
 import java.util.Hashmap;
 import java.util.List;
-import jva.util.Map;
+import java.util.Map;
 import java.util.Scanner;
 
 public class QuizSys {
@@ -14,7 +16,9 @@ public class QuizSys {
         List<Question> questions = questionByTopic.get(topic);
         questions.add(question);
     }
-}public List<Question> getQuestionByTopic(String topic){
+}
+
+public List<Question> getQuestionByTopic(String topic){
     return questionsByTopic.get(Topic);
 }
 public void updateQuestion(Question question){
