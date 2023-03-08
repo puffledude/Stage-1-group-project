@@ -1,6 +1,11 @@
 package csc1035.project2;
 
-public class Choice {  // Choice class for multiple choice questions
+
+// Choice class for multiple choice questions.
+// This is so that this can become a table in the database so it can be normalised
+
+
+public class Choice {
 
     private String choice;  // Text of the choice
 
