@@ -22,4 +22,12 @@ public class quiz{
     public void setContents(ArrayList<Question> contents) {
         this.contents = contents;
     }
+
+    public String getTopic() {
+        return topic;
+    }
+
+    public void setTopic(String topic) {
+        this.topic = topic;
+    }
 }
