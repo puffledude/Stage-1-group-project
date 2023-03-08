@@ -2,6 +2,9 @@ package csc1035.project2;
 import javax.persistence.*;
 
 @Entity(name = "QUESTION")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(discriminatorType = DiscriminatorType.STRING)
+@DiscriminatorValue(value = "question")
 public class Question {  // Question Class
 
     public Question(String topic, String title){  // Constructor

@@ -1,7 +1,12 @@
 package csc1035.project2;
 
+import javax.persistence.Column;
+import javax.persistence.DiscriminatorValue;
+import javax.persistence.Entity;
 import java.util.Arrays;
 
+@Entity(name = "MCQUESTION")
+@DiscriminatorValue("mcquestion")
 public class Mul_Choice extends Question{  // Subclass of Question
 
     public Mul_Choice(String topic, String title, int choice_num, int answer){  // Constructor
@@ -10,7 +15,9 @@ public class Mul_Choice extends Question{  // Subclass of Question
         this.answer = answer;
     }
 
+
     private Choice[] choices;  // Array containing choices
+    @Column
     private int answer;  // Answer is a number corresponding to an item is choices
 
 
