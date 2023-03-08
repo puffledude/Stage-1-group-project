@@ -1,13 +1,11 @@
 package csc1035.project2;
 
-import csc1035.project2.Question;
-
 import java.util.ArrayList;
 
 
-public class quiz{
+public class Quiz {
 
-    public quiz(String topic){
+    public Quiz(String topic){
         this.contents = new ArrayList<>();
         this.topic = topic;
     }
