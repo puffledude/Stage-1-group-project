@@ -38,7 +38,7 @@ public class Interface { // This is the class that actually runs the program.
                 if (validChoices.contains(choice)) {
                     validate = true;
                 } else {
-                    print("Error: Enter a valid input.");
+                    print("> Error: Enter a valid input.");
                 }
             }
 
