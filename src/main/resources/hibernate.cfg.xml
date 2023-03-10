@@ -19,6 +19,7 @@
         <mapping class="csc1035.project2.Mul_Choice" />
         <mapping class="csc1035.project2.Short_Ans" />
         <mapping class="csc1035.project2.Choice" />
+        <mapping class="csc1035.project2.Interface" />
 
     </session-factory>
 </hibernate-configuration>

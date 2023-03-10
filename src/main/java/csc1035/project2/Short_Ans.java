@@ -5,7 +5,6 @@ import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
 
 @Entity(name = "SAQUESTION")
-@DiscriminatorValue("saquestion")
 public class Short_Ans extends Question{
     public Short_Ans(String title, String topic, String example){
         super(title,topic);
