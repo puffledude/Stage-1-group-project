@@ -11,6 +11,7 @@ public class Interface { // This is the class that actually runs the program.
 
     /**
      * Simply replaces 'System.out.println(()' with 'print()', for ease of programming.
+     *
      * @param string The string to be printed.
      */
     public static void print(String string) {
@@ -64,7 +65,8 @@ public class Interface { // This is the class that actually runs the program.
 
 
     }
-    public static void createQuestion(){
+
+    public static void createQuestion() {
         /* Below is the code for adding a short answer question
         Please can you write a way of deciding what type of question the user wants (Short answer or multiple choice)
         Then can you add a way of getting the user input for the title, topic and example for a short answer question
@@ -89,11 +91,14 @@ public class Interface { // This is the class that actually runs the program.
         */
     }
 
-    public static void createQuiz(){
+    public static void createQuiz() {
 
     }
 
-    public static void listQuestions(){
+    public static void listQuestions() {
+        /* Below is the code to print all of the questions in the list
+        Please add a menu asking if they want to see every question, every MC question, every SA question or all of a given topic
+
         Session s = HibernateUtil.getSessionFactory().openSession();
 
         // Get all items FROM ITEM table
@@ -118,5 +123,7 @@ public class Interface { // This is the class that actually runs the program.
 
     }
 
+         */
 
+    }
 }
