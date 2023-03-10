@@ -1,8 +1,11 @@
 package csc1035.project2;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.hibernate.transform.Transformers;
+import csc1035.project2.Question;
 
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -123,7 +126,37 @@ public class Interface { // This is the class that actually runs the program.
 
     }
 
-         */
+
+    //Here is the code to list all short answer questions
+        Session s = HibernateUtil.getSessionFactory().openSession();
+
+        // Get all items FROM ITEM table
+        String hql = "FROM SAQUESTION";
+
+        s.beginTransaction();
+
+        // Perform query
+        Query query =  s.createQuery(hql);
+
+        // Get results
+        List<Question> results = query.list();
+
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+*/
+    }
+
+
+
+
+
 
     }
-}
+
+

@@ -28,7 +28,7 @@ public class Short_Ans extends Question{
     @Override
     public String toString() {
         return "ShortAns{" +
-                ", title='" + getTitle()+ '\'' +
+                "title='" + getTitle()+ '\'' +
                 ", topic=" + getTopic() +
                 '}';
     }
