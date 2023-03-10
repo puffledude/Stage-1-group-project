@@ -1,8 +1,9 @@
 package csc1035.project2;
 
+import javax.persistence.*;
 import java.util.ArrayList;
 
-
+@Entity(name = "QUIZ")
 public class Quiz {
 
     public Quiz(String topic){
@@ -11,7 +12,17 @@ public class Quiz {
     }
 
     private ArrayList<Question> contents;
+    @Column(name = "Topic")
     private String topic;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "QuizID")
+    private int QuizID;
+
+    public Quiz() {
+
+    }
 
     public ArrayList<Question> getContents() {
         return contents;

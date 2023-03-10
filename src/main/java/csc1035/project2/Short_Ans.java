@@ -13,6 +13,10 @@ public class Short_Ans extends Question{
     @Column
     private String example;
 
+    public Short_Ans() {
+
+    }
+
     public String getExample() {
         return example;
     }
@@ -20,4 +24,13 @@ public class Short_Ans extends Question{
     public void setExample(String example) {
         this.example = example;
     }
+
+    @Override
+    public String toString() {
+        return "ShortAns{" +
+                ", title='" + getTitle()+ '\'' +
+                ", topic=" + getTopic() +
+                '}';
+    }
 }
+

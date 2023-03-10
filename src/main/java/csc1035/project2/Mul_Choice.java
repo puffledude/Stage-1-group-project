@@ -18,6 +18,10 @@ public class Mul_Choice extends Question{  // Subclass of Question
     @Column(name="Answer")
     private int answer;  // Answer is a number corresponding to an item is choices
 
+    public Mul_Choice() {
+
+    }
+
 
     public Choice[] getChoices() {
         return choices;

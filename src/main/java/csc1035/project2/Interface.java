@@ -1,11 +1,11 @@
 package csc1035.project2;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
-
-import org.hibernate.HibernateException;
-import org.hibernate.Session;
-import csc1035.project2.HibernateUtil;
 
 public class Interface { // This is the class that actually runs the program.
 
@@ -31,13 +31,15 @@ public class Interface { // This is the class that actually runs the program.
             print("----------------------------------------");
             print("Please select an option:");
             print("[1] Take a quiz");
-            print("[2] Create/edit a quiz");
-            print("[3] Create/edit a question");
-            print("[4] See list of questions");
-            print("[5] Exit");
+            print("[2] Create a quiz");
+            print("[3] Edit a quiz");
+            print("[4] Create a question");
+            print("[5] Edit a question");
+            print("[6] See list of questions");
+            print("[7] Exit");
 
             while (!validate) { // Asks the user to select an option until they enter a valid input.
-                List<String> validChoices = Arrays.asList("1", "2", "3", "4", "5");
+                List<String> validChoices = Arrays.asList("1", "2", "3", "4", "5", "6", "7");
                 choice = scanner.nextLine();
                 if (validChoices.contains(choice)) {
                     validate = true;
@@ -49,11 +51,11 @@ public class Interface { // This is the class that actually runs the program.
 
             switch (choice) {
                 //case "1" -> generateQuiz();
-                //case "2" -> createQuiz();
+                case "2" -> createQuiz();
                 //case "3" -> editQuiz()
                 case "4" -> createQuestion();
                 //case "5" -> editQuestion()
-                //case "6" -> listQuestions();
+                case "6" -> listQuestions();
                 //case "7" -> running = false;
             }
 
@@ -85,10 +87,36 @@ public class Interface { // This is the class that actually runs the program.
             session.close();
         }
         */
+    }
 
-
-
-
+    public static void createQuiz(){
 
     }
+
+    public static void listQuestions(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+
+        // Get all items FROM ITEM table
+        String hql = "FROM QUESTION";
+
+        s.beginTransaction();
+
+        // Perform query
+        Query query =  s.createQuery(hql);
+
+        // Get results
+        List<Question> results = query.list();
+
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+
+    }
+
+
 }
