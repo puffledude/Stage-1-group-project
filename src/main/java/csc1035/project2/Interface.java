@@ -3,6 +3,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import csc1035.project2.HibernateUtil;
+
 public class Interface { // This is the class that actually runs the program.
 
     /**
@@ -42,16 +46,49 @@ public class Interface { // This is the class that actually runs the program.
                 }
             }
 
-            /* Note: switch/case block does work, but the methods I need to call don't exist yet.
+
             switch (choice) {
-                case "1" -> generateQuiz();
-                case "2" -> createOrEditQuiz();
-                case "3" -> createOrEditQuestion();
-                case "4" -> listQuestions();
-                case "5" -> running = false;
+                //case "1" -> generateQuiz();
+                //case "2" -> createQuiz();
+                //case "3" -> editQuiz()
+                case "4" -> createQuestion();
+                //case "5" -> editQuestion()
+                //case "6" -> listQuestions();
+                //case "7" -> running = false;
             }
-            */
+
         }
         print("> Terminating program.");
+
+
+    }
+    public static void createQuestion(){
+        /* Below is the code for adding a short answer question
+        Please can you write a way of deciding what type of question the user wants (Short answer or multiple choice)
+        Then can you add a way of getting the user input for the title, topic and example for a short answer question
+
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            Short_Ans q1 = new Short_Ans(title, topic,example );
+            session.save(q1);
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+        */
+
+
+
+
+
     }
 }

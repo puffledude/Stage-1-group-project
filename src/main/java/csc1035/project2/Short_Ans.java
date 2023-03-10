@@ -1,10 +1,16 @@
 package csc1035.project2;
 
+import javax.persistence.Column;
+import javax.persistence.DiscriminatorValue;
+import javax.persistence.Entity;
+
+@Entity(name = "SAQUESTION")
 public class Short_Ans extends Question{
     public Short_Ans(String title, String topic, String example){
         super(title,topic);
         this.example = example;
     }
+    @Column
     private String example;
 
     public String getExample() {
