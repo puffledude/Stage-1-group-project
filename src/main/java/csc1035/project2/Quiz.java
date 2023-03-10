@@ -28,4 +28,18 @@ public class Quiz {
     public void setTopic(String topic) {
         this.topic = topic;
     }
+
+    public Question getQuestion(int number){
+        Question output = this.contents.get(number);
+        return output;
+    }
+
+    public void setQuestion(int number, Question newQuestion){
+        this.contents.set(number, newQuestion);
+    }
+
+    public void addQuestion(Question newQuestion){
+        this.contents.add(newQuestion);
+    }
+
 }
