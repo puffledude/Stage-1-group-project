@@ -92,7 +92,10 @@ public class Interface { // This is the class that actually runs the program.
         } finally {
             session.close();
         }
-        */
+
+    //Below is the code for the multiple choice questions
+    First get the user input for the topic, title and answer integer
+    Then You will need to get the 4 user inputted choices
 
 
         Session session = HibernateUtil.getSessionFactory().openSession();
@@ -128,12 +131,15 @@ public class Interface { // This is the class that actually runs the program.
             session.close();
         }
     }
-
-    public static void createQuiz() {
-
+    */
     }
 
-    public static void listQuestions() {
+
+        public static void createQuiz() {
+
+        }
+
+        public static void listQuestions () {
         /* Below is the code to print all of the questions in the list
         Please add a menu asking if they want to see every question, every MC question, every SA question or all of a given topic
 
@@ -185,13 +191,8 @@ public class Interface { // This is the class that actually runs the program.
         s.close();
         Interface.main(null);
 */
-    }
+        }
 
 
 
-
-
-
-    }
-
-
+}
