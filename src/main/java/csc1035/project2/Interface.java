@@ -53,7 +53,7 @@ public class Interface { // This is the class that actually runs the program.
                 }
             }
 
-
+            //Change this to correct numbers
             switch (choice) {
                 //case "1" -> generateQuiz();
                 case "2" -> createQuiz();
@@ -136,6 +136,11 @@ public class Interface { // This is the class that actually runs the program.
 
 
         public static void createQuiz() {
+        /*Create a quiz object
+          List all the questions and let the user select
+          But for now you can just hard code stuff
+          Then essentially just copy the code from making a multiple choice question and you should be calm
+          * */
 
         }
 
