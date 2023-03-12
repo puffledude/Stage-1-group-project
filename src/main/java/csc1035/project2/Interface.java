@@ -1,11 +1,12 @@
 package csc1035.project2;
+import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import csc1035.project2.Question;
 
 
-import java.util.ArrayList;
+import java.util.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -92,6 +93,40 @@ public class Interface { // This is the class that actually runs the program.
             session.close();
         }
         */
+
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            Mul_Choice q1 = new Mul_Choice("newtopic","title",2);
+            Choice c1 = new Choice("Choice 10");
+            Choice c2 = new Choice("Choice 20");
+            Choice c3 = new Choice("Choice 30");
+            Choice c4 = new Choice("Choice 40");
+            q1.getChoice().add(c1);
+            q1.getChoice().add(c2);
+            q1.getChoice().add(c3);
+            q1.getChoice().add(c4);
+            c1.setMul_choice(q1);
+            c2.setMul_choice(q1);
+            c3.setMul_choice(q1);
+            c4.setMul_choice(q1);
+            session.save(q1);
+            session.save(c1);
+            session.save(c2);
+            session.save(c3);
+            session.save(c4);
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 
     public static void createQuiz() {
