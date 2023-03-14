@@ -71,6 +71,16 @@ public class Interface { // This is the class that actually runs the program.
     }
 
     public static void createQuestion() {
+
+        System.out.println("What sort of question would you like to add?");
+        System.out.println("[1] Multiple Choice");
+        System.out.println("[2] Short Answer Question");
+        Scanner input = new Scanner(System.in);
+        String choice = input.nextLine();
+        switch (choice){
+            case "1"
+        }
+
         /* Below is the code for adding a short answer question
         Please can you write a way of deciding what type of question the user wants (Short answer or multiple choice)
         Then can you add a way of getting the user input for the title, topic and example for a short answer question
