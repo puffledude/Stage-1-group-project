@@ -7,7 +7,7 @@ import java.util.*;
 @Entity(name = "MCQUESTION")
 public class Mul_Choice extends Question{  // Subclass of Question
 
-    public Mul_Choice(String topic, String title, int answer, ){  // Constructor
+    public Mul_Choice(String topic, String title, int answer){  // Constructor
         super(topic,title);  // Gets title and topic from Question
         this.answer = answer;
     }
