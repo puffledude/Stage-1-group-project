@@ -48,8 +48,8 @@ public class Mul_Choice extends Question{  // Subclass of Question
     public String toString() {  // toString override
         return "Mul_Choice{" +
                 "title='" + getTitle()+ '\'' +
-                ", topic=" + getTopic() +
-                ", answer=" + answer +
+                ", topic=" + getTopic() + '\'' +
+                ", answer=" + getAnswer() + '\'' +
                 '}';
     }
 }
