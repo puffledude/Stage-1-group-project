@@ -158,11 +158,11 @@ public class Interface { // This is the class that actually runs the program.
         try {
             session = HibernateUtil.getSessionFactory().openSession();
             session.beginTransaction();
-            for (Choice choice: choices) {
+            for (Choice choice: choices) { //for loop for adding choices to the database
                 question.getChoice().add(choice);
                 session.save(choice);
             }
-            session.save(question);
+            session.save(question);  // Save the question to the database
 //            Mul_Choice q1 = new Mul_Choice("newtopic","title",2);
 //            Choice c1 = new Choice("Choice 10");
 //            Choice c2 = new Choice("Choice 20");
@@ -191,7 +191,6 @@ public class Interface { // This is the class that actually runs the program.
         } finally {
             session.close();
         }
-    }
     }
 
     public static void createQuiz() {
