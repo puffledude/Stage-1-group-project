@@ -1,30 +1,39 @@
 package csc1035.project2;
 
-import javax.persistence.Column;
-import javax.persistence.DiscriminatorValue;
-import javax.persistence.Entity;
+import javax.persistence.*;
 import java.util.Arrays;
+import java.util.*;
+
 @Entity(name = "MCQUESTION")
 public class Mul_Choice extends Question{  // Subclass of Question
 
-    public Mul_Choice(String topic, String title, int choice_num, int answer){  // Constructor
-        super(title,topic);  // Gets title and topic from Question
-        this.choices = new Choice[choice_num];
+    public Mul_Choice(String topic, String title, int answer){  // Constructor
+        super(topic,title);  // Gets title and topic from Question
         this.answer = answer;
     }
 
 
-    private Choice[] choices;  // Array containing choices
     @Column(name="Answer")
     private int answer;  // Answer is a number corresponding to an item is choices
 
 
-    public Choice[] getChoices() {
-        return choices;
-    }  // Getters and setters
+    // mapped to menu, is not stored in database table
+    @OneToMany
+    @JoinTable(name = "CHOICE_PER_QUESTION", joinColumns = @JoinColumn(name = "QuestID"),
+    inverseJoinColumns = @JoinColumn(name = "ChoiceID")
+    )
+    private Collection<Choice> choice = new ArrayList<Choice>();
 
-    public void setChoices(Choice[] choices) {
-        this.choices = choices;
+    public Mul_Choice() {
+
+    }
+
+    public Collection<Choice> getChoice() {
+        return choice;
+    }
+
+    public void setChoice(Collection<Choice> choice) {
+        this.choice = choice;
     }
 
     public int getAnswer() {
@@ -38,8 +47,7 @@ public class Mul_Choice extends Question{  // Subclass of Question
     @Override
     public String toString() {  // toString override
         return "Mul_Choice{" +
-                "choices=" + Arrays.toString(choices) +
-                ", answer=" + answer +
+                "answer=" + answer +
                 '}';
     }
 }
