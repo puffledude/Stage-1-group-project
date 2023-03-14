@@ -6,6 +6,7 @@ import org.hibernate.transform.Transformers;
 import csc1035.project2.Question;
 
 
+import javax.persistence.criteria.CriteriaBuilder;
 import java.util.*;
 import java.util.Arrays;
 import java.util.List;
@@ -162,6 +163,29 @@ public class Interface { // This is the class that actually runs the program.
     }
 
     public static void createMulChoice(){         // Method to create Multiple Choice question
+        Scanner input = new Scanner(System.in);  // User input scanner
+        System.out.println("Enter title");  // Get details from user
+        String title = input.nextLine();
+        System.out.println("Enter topic");
+        String topic = input.next();
+        System.out.println("Enter number of choices");
+        int choice_num=0;
+        try{  // Try and catch to ensure users can't input strings into an int
+            choice_num = Integer.parseInt(input.next());
+        }
+        catch (NumberFormatException exception){
+            System.out.println("Not a valid input, please re-enter your inputs");
+            createMulChoice();
+        }
+        ArrayList<Choice> choices = new ArrayList<Choice>();
+        for(int i=0; i<choice_num; i++){
+            System.out.println("Enter choice: "+ i);
+            Choice current = new Choice(input.next());
+            choices.add(current);
+        }
+        System.out.println("Which choice is the answer");
+        int answer = Integer.parseInt(input.next());
+        Mul_Choice question = new Mul_Choice(title, topic, answer, choices);
 
     }
 
