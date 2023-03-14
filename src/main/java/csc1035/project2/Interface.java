@@ -75,31 +75,15 @@ public class Interface { // This is the class that actually runs the program.
 
 
 
-    public static void createQuestion() {
-
+    public static void createQuestion() {  // Method to start the question creation process
         System.out.println("What sort of question would you like to add?");
         System.out.println("[1] Multiple Choice");
         System.out.println("[2] Short Answer Question");
         Scanner input = new Scanner(System.in);
-        String choice = input.nextLine();
-        switch (choice){
+        switch (input.nextLine()){
             case "1" -> createMulChoice();
             case "2" -> createShortAns();
         }
-
-        /* Below is the code for adding a short answer question
-        Please can you write a way of deciding what type of question the user wants (Short answer or multiple choice)
-        Then can you add a way of getting the user input for the title, topic and example for a short answer question
-
-
-
-    //Below is the code for the multiple choice questions
-    First get the user input for the topic, title and answer integer
-    Then You will need to get the 4 user inputted choices
-
-
-
-    */
     }
 
     public static void createShortAns(){  // Method to add Short Answer Question
@@ -131,7 +115,7 @@ public class Interface { // This is the class that actually runs the program.
     }
 
     public static void createMulChoice(){         // Method to create Multiple Choice question
-        Scanner input = new Scanner(System.in);  // User input scanner
+        Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
         String title = input.nextLine();
         System.out.println("Enter topic");
@@ -160,27 +144,9 @@ public class Interface { // This is the class that actually runs the program.
             session.beginTransaction();
             for (Choice choice: choices) { //for loop for adding choices to the database
                 question.getChoice().add(choice);
-                session.save(choice);
+                session.save(choice);  // Saves choice to the database
             }
             session.save(question);  // Save the question to the database
-//            Mul_Choice q1 = new Mul_Choice("newtopic","title",2);
-//            Choice c1 = new Choice("Choice 10");
-//            Choice c2 = new Choice("Choice 20");
-//            Choice c3 = new Choice("Choice 30");
-//            Choice c4 = new Choice("Choice 40");
-//            q1.getChoice().add(c1); // This adds to the collection?
-//            q1.getChoice().add(c2);
-//            q1.getChoice().add(c3);
-//            q1.getChoice().add(c4);
-//            c1.setMul_choice(q1);
-//            c2.setMul_choice(q1);
-//            c3.setMul_choice(q1);
-//            c4.setMul_choice(q1);
-//            session.save(q1);
-//            session.save(c1);
-//            session.save(c2);
-//            session.save(c3);
-//            session.save(c4);
             session.getTransaction().commit();
             session.close();
             Interface.main(null);
