@@ -195,9 +195,32 @@ public class Interface { // This is the class that actually runs the program.
         }
         s.close();
         Interface.main(null);
-*/
+
+            //Here is the code to list all questions of a specific topic
+            Session s = HibernateUtil.getSessionFactory().openSession();
+
+            // Get all items FROM ITEM table
+        String hql = "FROM QUESTION q where q.topic = 'topic'";
+
+            s.beginTransaction();
+
+            // Perform query
+            Query query =  s.createQuery(hql);
+
+            // Get results
+            List results = query.list();
+
+            s.getTransaction().commit();
+
+            // Print results
+            for (Object item : results) {
+                System.out.println(item);
+            }
+            s.close();
+            Interface.main(null); }
+
+         */
+
+
         }
-
-
-
 }
