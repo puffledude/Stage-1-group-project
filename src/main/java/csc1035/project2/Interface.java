@@ -98,39 +98,7 @@ public class Interface { // This is the class that actually runs the program.
     Then You will need to get the 4 user inputted choices
 
 
-        Session session = HibernateUtil.getSessionFactory().openSession();
-        try {
-            session = HibernateUtil.getSessionFactory().openSession();
-            session.beginTransaction();
-            Mul_Choice q1 = new Mul_Choice("newtopic","title",2);
-            Choice c1 = new Choice("Choice 10");
-            Choice c2 = new Choice("Choice 20");
-            Choice c3 = new Choice("Choice 30");
-            Choice c4 = new Choice("Choice 40");
-            q1.getChoice().add(c1);
-            q1.getChoice().add(c2);
-            q1.getChoice().add(c3);
-            q1.getChoice().add(c4);
-            c1.setMul_choice(q1);
-            c2.setMul_choice(q1);
-            c3.setMul_choice(q1);
-            c4.setMul_choice(q1);
-            session.save(q1);
-            session.save(c1);
-            session.save(c2);
-            session.save(c3);
-            session.save(c4);
-            session.getTransaction().commit();
-            session.close();
-            Interface.main(null);
 
-        } catch (HibernateException e) {
-            if (session!=null) session.getTransaction().rollback();
-            e.printStackTrace();
-        } finally {
-            session.close();
-        }
-    }
     */
     }
 
@@ -185,8 +153,45 @@ public class Interface { // This is the class that actually runs the program.
         }
         System.out.println("Which choice is the answer");
         int answer = Integer.parseInt(input.next());
-        Mul_Choice question = new Mul_Choice(title, topic, answer, choices);
+        Mul_Choice question = new Mul_Choice(title, topic, answer);
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            for (Choice choice: choices) {
+                question.getChoice().add(choice);
+                session.save(choice);
+            }
+            session.save(question);
+//            Mul_Choice q1 = new Mul_Choice("newtopic","title",2);
+//            Choice c1 = new Choice("Choice 10");
+//            Choice c2 = new Choice("Choice 20");
+//            Choice c3 = new Choice("Choice 30");
+//            Choice c4 = new Choice("Choice 40");
+//            q1.getChoice().add(c1); // This adds to the collection?
+//            q1.getChoice().add(c2);
+//            q1.getChoice().add(c3);
+//            q1.getChoice().add(c4);
+//            c1.setMul_choice(q1);
+//            c2.setMul_choice(q1);
+//            c3.setMul_choice(q1);
+//            c4.setMul_choice(q1);
+//            session.save(q1);
+//            session.save(c1);
+//            session.save(c2);
+//            session.save(c3);
+//            session.save(c4);
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
 
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
     }
 
     public static void createQuiz() {
