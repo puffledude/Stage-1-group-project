@@ -70,6 +70,16 @@ public class Interface { // This is the class that actually runs the program.
 
     }
 
+    public static void createMulChoice(){         // Method to create Multiple Choice question
+
+    }
+
+    public static void createShortAns(){
+
+
+    }
+
+
     public static void createQuestion() {
 
         System.out.println("What sort of question would you like to add?");
@@ -78,7 +88,8 @@ public class Interface { // This is the class that actually runs the program.
         Scanner input = new Scanner(System.in);
         String choice = input.nextLine();
         switch (choice){
-            case "1"
+            case "1" -> createMulChoice();
+            case "2" -> createShortAns();
         }
 
         /* Below is the code for adding a short answer question
