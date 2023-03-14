@@ -50,6 +50,6 @@ public class Mul_Choice extends Question{  // Subclass of Question
                 "title='" + getTitle()+ '\'' +
                 ", topic=" + getTopic() + '\'' +
                 ", answer=" + getAnswer() + '\'' +
-                "}";
+                '}';
     }
 }
