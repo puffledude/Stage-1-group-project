@@ -61,7 +61,7 @@ public class Interface { // This is the class that actually runs the program.
                 case "4" -> createQuestion();
                 //case "5" -> editQuestion()
                 case "6" -> listQuestions();
-                //case "7" -> running = false;
+                case "7" -> running = false;
             }
 
         }
