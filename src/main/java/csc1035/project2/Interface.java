@@ -70,37 +70,8 @@ public class Interface { // This is the class that actually runs the program.
 
     }
 
-    public static void createMulChoice(){         // Method to create Multiple Choice question
 
-    }
 
-    public static void createShortAns(){  // Method to add Short Answer Question
-
-        Scanner input = new Scanner(System.in);  // User input scanner
-        System.out.println("Enter title");  // Get details from user
-        String title = input.nextLine();
-        System.out.println("Enter topic");
-        String topic = input.next();
-        System.out.println("Enter example answer");
-        String example = input.next();
-        Short_Ans question = new Short_Ans(title,topic,example);  // Instantiate the object with details
-        Session session = HibernateUtil.getSessionFactory().openSession();  // Save using hibernate
-        try {
-            session = HibernateUtil.getSessionFactory().openSession();
-            session.beginTransaction();
-            session.save(question);
-            session.getTransaction().commit();
-            session.close();
-            Interface.main(null);
-
-        } catch (HibernateException e) {
-            if (session!=null) session.getTransaction().rollback();
-            e.printStackTrace();
-        } finally {
-            session.close();
-        }
-
-    }
 
 
     public static void createQuestion() {
@@ -162,8 +133,39 @@ public class Interface { // This is the class that actually runs the program.
     */
     }
 
+    public static void createShortAns(){  // Method to add Short Answer Question
 
-        public static void createQuiz() {
+        Scanner input = new Scanner(System.in);  // User input scanner
+        System.out.println("Enter title");  // Get details from user
+        String title = input.nextLine();
+        System.out.println("Enter topic");
+        String topic = input.next();
+        System.out.println("Enter example answer");
+        String example = input.next();
+        Short_Ans question = new Short_Ans(title,topic,example);  // Instantiate the object with details
+        Session session = HibernateUtil.getSessionFactory().openSession();  // Save using hibernate
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            session.save(question);
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+
+    }
+
+    public static void createMulChoice(){         // Method to create Multiple Choice question
+
+    }
+
+    public static void createQuiz() {
         /*Create a quiz object
           List all the questions and let the user select
           But for now you can just hard code stuff
