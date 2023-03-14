@@ -29,7 +29,8 @@ public class Short_Ans extends Question{
     public String toString() {
         return "ShortAns{" +
                 "title='" + getTitle()+ '\'' +
-                ", topic=" + getTopic() +
+                ", topic=" + getTopic() + '\'' +
+                ", example=" + getExample() +
                 '}';
     }
 }

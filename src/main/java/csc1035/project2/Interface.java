@@ -195,7 +195,29 @@ public class Interface { // This is the class that actually runs the program.
         }
         s.close();
         Interface.main(null);
-*/
+        */
+            Session s = HibernateUtil.getSessionFactory().openSession();
+
+        // Get all items FROM ITEM table
+        String hql = "FROM MCQUESTION";
+
+        s.beginTransaction();
+
+        // Perform query
+        Query query =  s.createQuery(hql);
+
+        // Get results
+        List<Question> results = query.list();
+
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+
         }
 
 
