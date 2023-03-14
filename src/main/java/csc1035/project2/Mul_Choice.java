@@ -7,10 +7,9 @@ import java.util.*;
 @Entity(name = "MCQUESTION")
 public class Mul_Choice extends Question{  // Subclass of Question
 
-    public Mul_Choice(String title, String topic, int answer,ArrayList<Choice> choices ){  // Constructor
+    public Mul_Choice(String topic, String title, int answer, ){  // Constructor
         super(topic,title);  // Gets title and topic from Question
         this.answer = answer;
-        this.choice = choices;
     }
 
 
@@ -23,7 +22,7 @@ public class Mul_Choice extends Question{  // Subclass of Question
     @JoinTable(name = "CHOICE_PER_QUESTION", joinColumns = @JoinColumn(name = "QuestID"),
     inverseJoinColumns = @JoinColumn(name = "ChoiceID")
     )
-    private Collection<Choice> choice; // = new ArrayList<Choice>();
+    private Collection<Choice> choice = new ArrayList<Choice>();
 
     public Mul_Choice() {
 
