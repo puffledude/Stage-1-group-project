@@ -76,6 +76,29 @@ public class Interface { // This is the class that actually runs the program.
 
     public static void createShortAns(){
 
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter title");
+        String title = input.nextLine();
+        System.out.println("Enter topic");
+        String topic = input.next();
+        System.out.println("Enter example answer");
+        String example = input.next();
+        Short_Ans question = new Short_Ans(title,topic,example);
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            session.save(question);
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
 
     }
 
@@ -97,22 +120,6 @@ public class Interface { // This is the class that actually runs the program.
         Then can you add a way of getting the user input for the title, topic and example for a short answer question
 
 
-        Session session = HibernateUtil.getSessionFactory().openSession();
-        try {
-            session = HibernateUtil.getSessionFactory().openSession();
-            session.beginTransaction();
-            Short_Ans q1 = new Short_Ans(title, topic,example );
-            session.save(q1);
-            session.getTransaction().commit();
-            session.close();
-            Interface.main(null);
-
-        } catch (HibernateException e) {
-            if (session!=null) session.getTransaction().rollback();
-            e.printStackTrace();
-        } finally {
-            session.close();
-        }
 
     //Below is the code for the multiple choice questions
     First get the user input for the topic, title and answer integer
