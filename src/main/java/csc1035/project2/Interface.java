@@ -104,7 +104,7 @@ public class Interface { // This is the class that actually runs the program.
 
     public static void createShortAns(){  // Method to add Short Answer Question
 
-        Scanner input = new Scanner(System.in);  // User input scanner
+        Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
         String title = input.nextLine();
         System.out.println("Enter topic");
