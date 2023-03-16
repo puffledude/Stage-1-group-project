@@ -105,7 +105,7 @@ public class Interface { // This is the class that actually runs the program.
             System.out.println("Not a valid input, please re-enter your inputs");
             createMulChoice(db);
         }
-        ArrayList<Choice> choices = new ArrayList<Choice>();
+        ArrayList<Choice> choices = new ArrayList<>();
         for(int i=0; i<choice_num; i++){
             System.out.println("Enter choice: "+ i);
             Choice current = new Choice(input.next());
