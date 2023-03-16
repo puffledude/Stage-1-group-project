@@ -67,14 +67,7 @@ public class Interface { // This is the class that actually runs the program.
 
         }
         print("> Terminating program.");
-
-
     }
-
-
-
-
-
     public static void createQuestion() {  // Method to start the question creation process
         System.out.println("What sort of question would you like to add?");
         System.out.println("[1] Multiple Choice");
@@ -85,7 +78,6 @@ public class Interface { // This is the class that actually runs the program.
             case "2" -> createShortAns();
         }
     }
-
     public static void createShortAns(){  // Method to add Short Answer Question
 
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
@@ -111,7 +103,6 @@ public class Interface { // This is the class that actually runs the program.
         } finally {
             session.close();
         }
-
     }
 
     public static void createMulChoice(){         // Method to create Multiple Choice question
@@ -165,9 +156,7 @@ public class Interface { // This is the class that actually runs the program.
           But for now you can just hard code stuff
           Then essentially just copy the code from making a multiple choice question and you should be calm
           * */
-
         }
-
         public static void listQuestions () {
         /* Below is the code to print all of the questions in the list
         Please add a menu asking if they want to see every question, every MC question, every SA question or all of a given topic
