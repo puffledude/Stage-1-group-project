@@ -31,7 +31,7 @@ public class Interface { // This is the class that actually runs the program.
         boolean running = true;
         boolean validate = false;
         String choice = "";
-
+        DB db = new DB();
         while (running) { // Sets the program to loop until the user asks to exit.
             // This section of code displays the menu to the user and then handles their input.
             print("----------------------------------------");
@@ -59,7 +59,7 @@ public class Interface { // This is the class that actually runs the program.
                 //case "1" -> generateQuiz();
                 case "2" -> createQuiz();
                 //case "3" -> editQuiz()
-                case "4" -> createQuestion();
+                case "4" -> createQuestion(db);
                 //case "5" -> editQuestion()
                 case "6" -> listQuestions();
                 case "7" -> running = false;
@@ -68,17 +68,17 @@ public class Interface { // This is the class that actually runs the program.
         }
         print("> Terminating program.");
     }
-    public static void createQuestion() {  // Method to start the question creation process
+    public static void createQuestion(DB db) {  // Method to start the question creation process
         System.out.println("What sort of question would you like to add?");
         System.out.println("[1] Multiple Choice");
         System.out.println("[2] Short Answer Question");
         Scanner input = new Scanner(System.in);
         switch (input.nextLine()){
-            case "1" -> createMulChoice();
-            case "2" -> createShortAns();
+            case "1" -> createMulChoice(db);
+            case "2" -> createShortAns(db);
         }
     }
-    public static void createShortAns(){  // Method to add Short Answer Question
+    public static void createShortAns(DB db){  // Method to add Short Answer Question
 
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
@@ -87,25 +87,10 @@ public class Interface { // This is the class that actually runs the program.
         String topic = input.next();
         System.out.println("Enter example answer");
         String example = input.next();
-        Short_Ans question = new Short_Ans(title,topic,example);  // Instantiate the object with details
-        Session session = HibernateUtil.getSessionFactory().openSession();  // Save using hibernate
-        try {
-            session = HibernateUtil.getSessionFactory().openSession();
-            session.beginTransaction();
-            session.save(question);
-            session.getTransaction().commit();
-            session.close();
-            Interface.main(null);
-
-        } catch (HibernateException e) {
-            if (session!=null) session.getTransaction().rollback();
-            e.printStackTrace();
-        } finally {
-            session.close();
-        }
+        db.shortAnsQuestionSave(title,topic,example);  // Pass through to DB manager
     }
 
-    public static void createMulChoice(){         // Method to create Multiple Choice question
+    public static void createMulChoice(DB db){         // Method to create Multiple Choice question
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
         String title = input.nextLine();
@@ -118,7 +103,7 @@ public class Interface { // This is the class that actually runs the program.
         }
         catch (NumberFormatException exception){
             System.out.println("Not a valid input, please re-enter your inputs");
-            createMulChoice();
+            createMulChoice(db);
         }
         ArrayList<Choice> choices = new ArrayList<Choice>();
         for(int i=0; i<choice_num; i++){
