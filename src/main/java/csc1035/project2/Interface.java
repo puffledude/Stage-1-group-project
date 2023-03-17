@@ -31,7 +31,7 @@ public class Interface { // This is the class that actually runs the program.
         boolean running = true;
         boolean validate = false;
         String choice = "";
-
+        DB db = new DB();
         while (running) { // Sets the program to loop until the user asks to exit.
             // This section of code displays the menu to the user and then handles their input.
             print("----------------------------------------");
@@ -59,7 +59,7 @@ public class Interface { // This is the class that actually runs the program.
                 //case "1" -> generateQuiz();
                 case "2" -> createQuiz();
                 //case "3" -> editQuiz()
-                case "4" -> createQuestion();
+                case "4" -> createQuestion(db);
                 //case "5" -> editQuestion()
                 case "6" -> listQuestions();
                 case "7" -> running = false;
@@ -67,42 +67,18 @@ public class Interface { // This is the class that actually runs the program.
 
         }
         print("> Terminating program.");
-
-
     }
-
-
-
-
-
-    public static void createQuestion() {
-
+    public static void createQuestion(DB db) {  // Method to start the question creation process
         System.out.println("What sort of question would you like to add?");
         System.out.println("[1] Multiple Choice");
         System.out.println("[2] Short Answer Question");
         Scanner input = new Scanner(System.in);
-        String choice = input.nextLine();
-        switch (choice){
-            case "1" -> createMulChoice();
-            case "2" -> createShortAns();
+        switch (input.nextLine()){
+            case "1" -> createMulChoice(db);
+            case "2" -> createShortAns(db);
         }
-
-        /* Below is the code for adding a short answer question
-        Please can you write a way of deciding what type of question the user wants (Short answer or multiple choice)
-        Then can you add a way of getting the user input for the title, topic and example for a short answer question
-
-
-
-    //Below is the code for the multiple choice questions
-    First get the user input for the topic, title and answer integer
-    Then You will need to get the 4 user inputted choices
-
-
-
-    */
     }
-
-    public static void createShortAns(){  // Method to add Short Answer Question
+    public static void createShortAns(DB db){  // Method to add Short Answer Question
 
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
@@ -111,27 +87,11 @@ public class Interface { // This is the class that actually runs the program.
         String topic = input.next();
         System.out.println("Enter example answer");
         String example = input.next();
-        Short_Ans question = new Short_Ans(title,topic,example);  // Instantiate the object with details
-        Session session = HibernateUtil.getSessionFactory().openSession();  // Save using hibernate
-        try {
-            session = HibernateUtil.getSessionFactory().openSession();
-            session.beginTransaction();
-            session.save(question);
-            session.getTransaction().commit();
-            session.close();
-            Interface.main(null);
-
-        } catch (HibernateException e) {
-            if (session!=null) session.getTransaction().rollback();
-            e.printStackTrace();
-        } finally {
-            session.close();
-        }
-
+        db.shortAnsQuestionSave(title,topic,example);  // Pass through to DB manager
     }
 
-    public static void createMulChoice(){         // Method to create Multiple Choice question
-        Scanner input = new Scanner(System.in);  // User input scanner
+    public static void createMulChoice(DB db){         // Method to create Multiple Choice question
+        Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
         String title = input.nextLine();
         System.out.println("Enter topic");
@@ -143,9 +103,9 @@ public class Interface { // This is the class that actually runs the program.
         }
         catch (NumberFormatException exception){
             System.out.println("Not a valid input, please re-enter your inputs");
-            createMulChoice();
+            createMulChoice(db);
         }
-        ArrayList<Choice> choices = new ArrayList<Choice>();
+        ArrayList<Choice> choices = new ArrayList<>();
         for(int i=0; i<choice_num; i++){
             System.out.println("Enter choice: "+ i);
             Choice current = new Choice(input.next());
@@ -153,44 +113,7 @@ public class Interface { // This is the class that actually runs the program.
         }
         System.out.println("Which choice is the answer");
         int answer = Integer.parseInt(input.next());
-        Mul_Choice question = new Mul_Choice(title, topic, answer);
-        Session session = HibernateUtil.getSessionFactory().openSession();
-        try {
-            session = HibernateUtil.getSessionFactory().openSession();
-            session.beginTransaction();
-            for (Choice choice: choices) { //for loop for adding choices to the database
-                question.getChoice().add(choice);
-                session.save(choice);
-            }
-            session.save(question);  // Save the question to the database
-//            Mul_Choice q1 = new Mul_Choice("newtopic","title",2);
-//            Choice c1 = new Choice("Choice 10");
-//            Choice c2 = new Choice("Choice 20");
-//            Choice c3 = new Choice("Choice 30");
-//            Choice c4 = new Choice("Choice 40");
-//            q1.getChoice().add(c1); // This adds to the collection?
-//            q1.getChoice().add(c2);
-//            q1.getChoice().add(c3);
-//            q1.getChoice().add(c4);
-//            c1.setMul_choice(q1);
-//            c2.setMul_choice(q1);
-//            c3.setMul_choice(q1);
-//            c4.setMul_choice(q1);
-//            session.save(q1);
-//            session.save(c1);
-//            session.save(c2);
-//            session.save(c3);
-//            session.save(c4);
-            session.getTransaction().commit();
-            session.close();
-            Interface.main(null);
-
-        } catch (HibernateException e) {
-            if (session!=null) session.getTransaction().rollback();
-            e.printStackTrace();
-        } finally {
-            session.close();
-        }
+        db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
 
     public static void createQuiz() {
@@ -199,9 +122,7 @@ public class Interface { // This is the class that actually runs the program.
           But for now you can just hard code stuff
           Then essentially just copy the code from making a multiple choice question and you should be calm
           * */
-
         }
-
         public static void listQuestions () {
         /* Below is the code to print all of the questions in the list
         Please add a menu asking if they want to see every question, every MC question, every SA question or all of a given topic
