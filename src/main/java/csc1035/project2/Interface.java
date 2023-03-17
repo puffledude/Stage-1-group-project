@@ -107,12 +107,12 @@ public class Interface { // This is the class that actually runs the program.
         }
         ArrayList<Choice> choices = new ArrayList<>();
         for(int i=0; i<choice_num; i++){
-            System.out.println("Enter choice: "+ i);
+            System.out.println("Enter choice: "+ (i+1));
             Choice current = new Choice(input.next());
             choices.add(current);
         }
         System.out.println("Which choice is the answer");
-        int answer = Integer.parseInt(input.next());
+        int answer = (Integer.parseInt(input.next())) -1;
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
 
