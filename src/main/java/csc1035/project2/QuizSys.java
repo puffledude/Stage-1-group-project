@@ -1,10 +1,9 @@
 package csc1035.project2;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Scanner;
+
 
 public class QuizSys {
     private Map<String, List<Question>> questionByTopic;
@@ -30,6 +29,16 @@ public class QuizSys {
         }
 
     }
+    public void deleteQuestion(Question question) {
+        List<Question> questions = questionByTopic.get(question.getTopic());
+        for (int i = 0; i < questions.size(); i++) {
+            if (questions.get(i).getId() == question.getId()) {
+                questions.remove(i);
+                break;
+            }
+        }
+    }
+
 
 
     public List<Question> getQuestionByTopic(String topic){
@@ -37,5 +46,4 @@ public class QuizSys {
     }
 
 
-}
 

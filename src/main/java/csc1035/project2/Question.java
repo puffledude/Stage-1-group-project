@@ -23,4 +23,7 @@ public class Question {  // Question Class
     public void setTitle(String title) {
         this.title = title;
     }
+
+    public Question getId() {
+    }
 }
