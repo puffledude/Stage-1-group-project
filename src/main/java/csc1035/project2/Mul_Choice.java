@@ -7,7 +7,7 @@ import java.util.*;
 @Entity(name = "MCQUESTION")
 public class Mul_Choice extends Question{  // Subclass of Question
 
-    public Mul_Choice(String topic, String title, int answer, ArrayList<Choice> choice){  // Constructor
+    public Mul_Choice(String topic, String title, int answer){  // Constructor
         super(topic,title);  // Gets title and topic from Question
         this.answer = answer;
         this.choice = choice;
@@ -48,7 +48,9 @@ public class Mul_Choice extends Question{  // Subclass of Question
     @Override
     public String toString() {  // toString override
         return "Mul_Choice{" +
-                "answer=" + answer +
+                "title='" + getTitle()+ '\'' +
+                ", topic=" + getTopic() + '\'' +
+                ", answer=" + getAnswer() + '\'' +
                 '}';
     }
 }

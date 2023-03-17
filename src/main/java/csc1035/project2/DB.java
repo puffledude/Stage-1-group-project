@@ -27,7 +27,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
     }
 
     public void multipleChoiceQuestionSave(String title, String topic, int answer, ArrayList<Choice> choices){
-        Mul_Choice question = new Mul_Choice(title, topic, answer,choices);
+        Mul_Choice question = new Mul_Choice(title, topic, answer);
         Session session = HibernateUtil.getSessionFactory().openSession();
         try {
             session = HibernateUtil.getSessionFactory().openSession();
