@@ -61,7 +61,7 @@ public class Interface { // This is the class that actually runs the program.
                 //case "3" -> editQuiz()
                 case "4" -> createQuestion(db);
                 //case "5" -> editQuestion()
-                case "6" -> listQuestions();
+                case "6" -> listQuestions(db);
                 case "7" -> running = false;
             }
 
@@ -123,103 +123,21 @@ public class Interface { // This is the class that actually runs the program.
           Then essentially just copy the code from making a multiple choice question and you should be calm
           * */
         }
-        public static void listQuestions () {
+        public static void listQuestions (DB db) {
+        //db.listAllQuestions();
+        //db.listSAQuestions();
+        //db.listMCQuestions();
+        db.listTopicQuestions("Question x");
+
         /* Below is the code to print all of the questions in the list
         Please add a menu asking if they want to see every question, every MC question, every SA question or all of a given topic
-
-        Session s = HibernateUtil.getSessionFactory().openSession();
-
-        // Get all items FROM ITEM table
-        String hql = "FROM QUESTION";
-
-        s.beginTransaction();
-
-        // Perform query
-        Query query =  s.createQuery(hql);
-
-        // Get results
-        List<Question> results = query.list();
-
-        s.getTransaction().commit();
-
-        // Print results
-        for (Question item : results) {
-            System.out.println(item);
-        }
-        s.close();
-        Interface.main(null);
-
-    }
+        db.listAllQuestions()
 
 
-    //Here is the code to list all short answer questions
-        Session s = HibernateUtil.getSessionFactory().openSession();
 
-        // Get all items FROM ITEM table
-        String hql = "FROM SAQUESTION";
 
-        s.beginTransaction();
-
-        // Perform query
-        Query query =  s.createQuery(hql);
-
-        // Get results
-        List<Question> results = query.list();
-
-        s.getTransaction().commit();
-
-        // Print results
-        for (Question item : results) {
-            System.out.println(item);
-        }
-        s.close();
-        Interface.main(null);
-
-        //Here is the code to list all multiple choice questions
-        Session s = HibernateUtil.getSessionFactory().openSession();
-
-        // Get all items FROM ITEM table
-        String hql = "FROM MCQUESTION";
-
-        s.beginTransaction();
-
-        // Perform query
-        Query query =  s.createQuery(hql);
-
-        // Get results
-        List<Question> results = query.list();
-
-        s.getTransaction().commit();
-
-        // Print results
-        for (Question item : results) {
-            System.out.println(item);
-        }
-        s.close();
-        Interface.main(null);
 
             //Here is the code to list all questions of a specific topic
-            Session s = HibernateUtil.getSessionFactory().openSession();
-
-            // Get all items FROM ITEM table
-        String hql = "FROM QUESTION q where q.topic = 'topic'";
-
-            s.beginTransaction();
-
-            // Perform query
-            Query query =  s.createQuery(hql);
-
-            // Get results
-            List results = query.list();
-
-            s.getTransaction().commit();
-
-            // Print results
-            for (Object item : results) {
-                System.out.println(item);
-            }
-            s.close();
-            Interface.main(null); }
 
          */
 
