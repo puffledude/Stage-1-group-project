@@ -4,7 +4,9 @@ import org.hibernate.HibernateException;
 import org.hibernate.Session;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import org.hibernate.query.Query;
 public class DB {  // Acts as a DB manager. Methods to access the database go here
 
     public void shortAnsQuestionSave(String title, String topic, String example){
@@ -50,4 +52,75 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
 
     }
 
+    public void listAllQuestions(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+    }
+
+    public void listSAQuestions(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM SAQUESTION";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+
+    }
+
+    public void listMCQuestions(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM MCQUESTION";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+    }
+
+    public void listTopicQuestions(String theTopic){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION q where q.topic = '" + theTopic + "'";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Object item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null); }
+
 }
+
+
+
