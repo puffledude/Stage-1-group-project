@@ -9,26 +9,27 @@ public class QuizSys {
     private Map<String, List<Question>> questionByTopic;
 
 
-    public void addQuestion(Question question){
+    public void addQuestion(Question question) {
         String topic = question.getTopic();
-        if (!questionByTopic.containsKey(topic)){
+        if (!questionByTopic.containsKey(topic)) {
             questionByTopic.put(topic, new ArrayList<>());
         }
         List<Question> questions = questionByTopic.get(topic);
         questions.add(question);
     }
 
-    public void updateQuestion(Question question){
+    public void updateQuestion(Question question) {
         ArrayList<Question> questions = new ArrayList<>();
-                questionByTopic.get(question.getTopic());
+        questionByTopic.get(question.getTopic());
         for (int i = 0; i < questions.size(); i++) {
-            if (questions.get(i)== question.getId()){
-                questions.set(i,question);
+            if (questions.get(i) == question.getId()) {
+                questions.set(i, question);
                 break;
             }
         }
 
     }
+
     public void deleteQuestion(Question question) {
         List<Question> questions = questionByTopic.get(question.getTopic());
         for (int i = 0; i < questions.size(); i++) {
@@ -40,10 +41,11 @@ public class QuizSys {
     }
 
 
-
-    public List<Question> getQuestionByTopic(String topic){
-        return questionsByTopic.get(Topic);
+    public List<Question> getQuestionByTopic(String topic) {
+        return questionByTopic.get(topic);
     }
+}
+
 
 
 
