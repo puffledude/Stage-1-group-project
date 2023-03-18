@@ -17,9 +17,7 @@ public class QuizSys {
         List<Question> questions = questionByTopic.get(topic);
         questions.add(question);
     }
-    
-    
-    Ishan
+
     public void updateQuestion(Question question) {
         ArrayList<Question> questions = new ArrayList<>();
         questionByTopic.get(question.getTopic());
