@@ -74,6 +74,28 @@ public class Interface { // This is the class that actually runs the program.
         print("> Terminating program.");
     }
     public static void createQuestion(DB db) { // Method to start the question creation process
+        System.out.println("What topic will the question be?");
+        ArrayList<String> topics = db.getTopics();
+        int num =1;
+        for (String topic: topics){
+            System.out.println("Topic "+ "["+num+"]: " + topic);
+            num+=1;
+        }
+        System.out.println("New topic"+num);
+        Scanner input = new Scanner(System.in);
+        int chosen = Integer.parseInt(input.nextLine());
+        String topic = null;
+        if (chosen<1 || chosen>num){
+            System.out.println("Invalid input");
+            createQuestion(db);
+        }
+        else if(chosen == num){
+            System.out.println("Enter new topic name");
+            topic = input.next();
+        }
+        else {
+            topic = topics.get(chosen-1);
+        }
         System.out.println("What sort of question would you like to add?");
         System.out.println("[1] Multiple Choice");
         System.out.println("[2] Short Answer Question");
@@ -81,7 +103,7 @@ public class Interface { // This is the class that actually runs the program.
         validate = false;
         while (!validate) { // Asks the user to select an option until they enter a valid input.
             List<String> validChoices = Arrays.asList("1", "2");
-            choice = scanner.nextLine();
+            choice = scanner.next();
             if (validChoices.contains(choice)) {
                 validate = true;
             } else {
@@ -94,6 +116,7 @@ public class Interface { // This is the class that actually runs the program.
             case "2" -> createShortAns(db);
         }
     }
+
     public static void createShortAns(DB db){ // Method to add Short Answer Question
 
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
