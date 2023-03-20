@@ -17,9 +17,7 @@ public class QuizSys {
         List<Question> questions = questionByTopic.get(topic);
         questions.add(question);
     }
-    
-    
-    Ishan
+    /*
     public void updateQuestion(Question question) {
         ArrayList<Question> questions = new ArrayList<>();
         questionByTopic.get(question.getTopic());
@@ -30,6 +28,7 @@ public class QuizSys {
             }
         }
     }
+
     public void deleteQuestion(Question question) {
         List<Question> questions = questionByTopic.get(question.getTopic());
         for (int i = 0; i < questions.size(); i++) {
@@ -46,4 +45,5 @@ public class QuizSys {
     public List<Question> getQuestionByTopic(String topic) {
         return questionByTopic.get(topic);
     }
+     */
 }
