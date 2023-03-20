@@ -74,6 +74,28 @@ public class Interface { // This is the class that actually runs the program.
         print("> Terminating program.");
     }
     public static void createQuestion(DB db) { // Method to start the question creation process
+        System.out.println("What sort of question would you like to add?");
+        System.out.println("[1] Multiple Choice");
+        System.out.println("[2] Short Answer Question");
+
+        validate = false;
+        while (!validate) { // Asks the user to select an option until they enter a valid input.
+            List<String> validChoices = Arrays.asList("1", "2");
+            choice = scanner.next();
+            if (validChoices.contains(choice)) {
+                validate = true;
+            } else {
+                print("> Error: Enter a valid input.");
+            }
+        }
+
+        switch (choice) {
+            case "1" -> createMulChoice(db);
+            case "2" -> createShortAns(db);
+        }
+    }
+
+    public static String questionTopic(DB db){
         System.out.println("What topic will the question be?");
         ArrayList<String> topics = db.getTopics();
         int num =1;
@@ -96,25 +118,7 @@ public class Interface { // This is the class that actually runs the program.
         else {
             topic = topics.get(chosen-1);
         }
-        System.out.println("What sort of question would you like to add?");
-        System.out.println("[1] Multiple Choice");
-        System.out.println("[2] Short Answer Question");
-
-        validate = false;
-        while (!validate) { // Asks the user to select an option until they enter a valid input.
-            List<String> validChoices = Arrays.asList("1", "2");
-            choice = scanner.next();
-            if (validChoices.contains(choice)) {
-                validate = true;
-            } else {
-                print("> Error: Enter a valid input.");
-            }
-        }
-
-        switch (choice) {
-            case "1" -> createMulChoice(db);
-            case "2" -> createShortAns(db);
-        }
+        return topic;
     }
 
     public static void createShortAns(DB db){ // Method to add Short Answer Question
