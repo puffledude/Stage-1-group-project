@@ -95,11 +95,11 @@ public class Interface { // This is the class that actually runs the program.
         }
     }
 
-    public static String questionTopic(DB db){
+    public static String questionTopic(DB db){  // Gets the topic from the user for adding questions
         System.out.println("What topic will the question be?");
         ArrayList<String> topics = db.getTopics();
         int num =1;
-        for (String topic: topics){
+        for (String topic: topics){  // Outputs list of questions
             System.out.println("Topic "+ "["+num+"]: " + topic);
             num+=1;
         }
@@ -107,6 +107,7 @@ public class Interface { // This is the class that actually runs the program.
         Scanner input = new Scanner(System.in);
         int chosen = Integer.parseInt(input.nextLine());
         String topic = null;
+        // Depending on the input, the user chooses either a predefined topic or makes a new one
         if (chosen<1 || chosen>num){
             System.out.println("Invalid input");
             createQuestion(db);
@@ -118,7 +119,7 @@ public class Interface { // This is the class that actually runs the program.
         else {
             topic = topics.get(chosen-1);
         }
-        return topic;
+        return topic;  // Returns result
     }
 
     public static void createShortAns(DB db){ // Method to add Short Answer Question

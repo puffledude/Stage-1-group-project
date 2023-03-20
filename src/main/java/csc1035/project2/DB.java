@@ -121,21 +121,21 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         Interface.main(null); }
 
 
-    public ArrayList<String> getTopics(){
+    public ArrayList<String> getTopics(){  // Gets the topics of all questions
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";
         s.beginTransaction();
-        Query query = s.createQuery(hql);
+        Query query = s.createQuery(hql);  // Queries Database
         List<Question> results = query.list();
         s.getTransaction().commit();
-        ArrayList<String> topics = new ArrayList<>();
+        ArrayList<String> topics = new ArrayList<>();  // makes topics arraylist
         for (Question question: results){
-            if (!topics.contains(question.getTopic())){
+            if (!topics.contains(question.getTopic())){  // If the topic is not already in the Arraylist, add it.
                 topics.add(question.getTopic());
             }
         }
         s.close();
-        return topics;
+        return topics;  // Returns topics
     }
 
 }
