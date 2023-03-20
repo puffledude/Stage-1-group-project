@@ -126,8 +126,7 @@ public class Interface { // This is the class that actually runs the program.
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
         System.out.println("Enter title"); // Get details from user
         String title = input.nextLine();
-        System.out.println("Enter topic");
-        String topic = input.next();
+        String topic = questionTopic(db);
         System.out.println("Enter example answer");
         String example = input.next();
         db.shortAnsQuestionSave(title,topic,example); // Pass through to DB manager
@@ -137,8 +136,7 @@ public class Interface { // This is the class that actually runs the program.
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
         String title = input.nextLine();
-        System.out.println("Enter topic");
-        String topic = input.next();
+        String topic = questionTopic(db);
         System.out.println("Enter number of choices");
         int choice_num=0;
         try{  // Try and catch to ensure users can't input strings into an int
