@@ -120,6 +120,24 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.close();
         Interface.main(null); }
 
+
+    public ArrayList<String> getTopics(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION";
+        s.beginTransaction();
+        Query query = s.createQuery(hql);
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+        ArrayList<String> topics = new ArrayList<>();
+        for (Question question: results){
+            if (!topics.contains(question.getTopic())){
+                topics.add(question.getTopic());
+            }
+        }
+        s.close();
+        return topics;
+    }
+
 }
 
 
