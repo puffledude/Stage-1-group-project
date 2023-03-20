@@ -26,11 +26,13 @@ public class Interface { // This is the class that actually runs the program.
     /**
      * This is the main method, which handles all the menus.
      */
+
+    static boolean validate;
+    static String choice = "";
+    static Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         boolean running = true;
-        boolean validate = false;
-        String choice = "";
         DB db = new DB();
         while (running) { // Sets the program to loop until the user asks to exit.
             // This section of code displays the menu to the user and then handles their input.
@@ -44,6 +46,7 @@ public class Interface { // This is the class that actually runs the program.
             print("[6] See list of questions");
             print("[7] Exit");
 
+            validate = false;
             while (!validate) { // Asks the user to select an option until they enter a valid input.
                 List<String> validChoices = Arrays.asList("1", "2", "3", "4", "5", "6", "7");
                 choice = scanner.nextLine();
@@ -68,29 +71,40 @@ public class Interface { // This is the class that actually runs the program.
         }
         print("> Terminating program.");
     }
-    public static void createQuestion(DB db) {  // Method to start the question creation process
+    public static void createQuestion(DB db) { // Method to start the question creation process
         System.out.println("What sort of question would you like to add?");
         System.out.println("[1] Multiple Choice");
         System.out.println("[2] Short Answer Question");
-        Scanner input = new Scanner(System.in);
-        switch (input.nextLine()){
+
+        validate = false;
+        while (!validate) { // Asks the user to select an option until they enter a valid input.
+            List<String> validChoices = Arrays.asList("1", "2");
+            choice = scanner.nextLine();
+            if (validChoices.contains(choice)) {
+                validate = true;
+            } else {
+                print("> Error: Enter a valid input.");
+            }
+        }
+
+        switch (choice) {
             case "1" -> createMulChoice(db);
             case "2" -> createShortAns(db);
         }
     }
-    public static void createShortAns(DB db){  // Method to add Short Answer Question
+    public static void createShortAns(DB db){ // Method to add Short Answer Question
 
-        Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
-        System.out.println("Enter title");  // Get details from user
+        Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
+        System.out.println("Enter title"); // Get details from user
         String title = input.nextLine();
         System.out.println("Enter topic");
         String topic = input.next();
         System.out.println("Enter example answer");
         String example = input.next();
-        db.shortAnsQuestionSave(title,topic,example);  // Pass through to DB manager
+        db.shortAnsQuestionSave(title,topic,example); // Pass through to DB manager
     }
 
-    public static void createMulChoice(DB db){         // Method to create Multiple Choice question
+    public static void createMulChoice(DB db){ // Method to create Multiple Choice question
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
         String title = input.nextLine();
@@ -120,7 +134,7 @@ public class Interface { // This is the class that actually runs the program.
         /*Create a quiz object
           List all the questions and let the user select
           But for now you can just hard code stuff
-          Then essentially just copy the code from making a multiple choice question and you should be calm
+          Then essentially just copy the code from making a multiple choice question, and you should be calm
           * */
         }
         public static void listQuestions (DB db) {
@@ -129,7 +143,7 @@ public class Interface { // This is the class that actually runs the program.
         //db.listMCQuestions();
         db.listTopicQuestions("Question x");
 
-        /* Below is the code to print all of the questions in the list
+        /* Below is the code to print all the questions in the list
         Please add a menu asking if they want to see every question, every MC question, every SA question or all of a given topic
         db.listAllQuestions()
 
