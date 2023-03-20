@@ -11,6 +11,7 @@ import java.util.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Level;
 
 public class Interface { // This is the class that actually runs the program.
 
@@ -32,6 +33,7 @@ public class Interface { // This is the class that actually runs the program.
     static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
+        java.util.logging.Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
         boolean running = true;
         DB db = new DB();
         while (running) { // Sets the program to loop until the user asks to exit.
