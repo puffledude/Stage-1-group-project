@@ -74,6 +74,10 @@ public class Interface { // This is the class that actually runs the program.
         print("> Terminating program.");
     }
 
+    /**
+     * Method to list all questions in the database
+     * @param db Instance of the DB class
+     */
     private static void listQuestions(DB db) {
 
         print("----------------------------------------");
@@ -102,6 +106,10 @@ public class Interface { // This is the class that actually runs the program.
         }
     }
 
+    /**
+     * Prints all questions related to a topic
+     * @param db Instance of the DB class
+     */
     private static void printByTopic(DB db) {
         print("----------------------------------------");
         print("Enter a topic:");
@@ -122,6 +130,11 @@ public class Interface { // This is the class that actually runs the program.
 
     private static void editQuestion() {
     }
+
+    /**
+     * Method to start adding questions to the database
+     * @param db Instance of the DB class
+     */
 
     public static void createQuestion(DB db) { // Method to start the question creation process
         System.out.println("What sort of question would you like to add?");
@@ -144,6 +157,11 @@ public class Interface { // This is the class that actually runs the program.
         }
     }
 
+    /**
+     * Get's the chosen topic from the user
+     * @param db Instance of the DB class
+     * @return Returns a users chosen topic
+     */
     public static String questionTopic(DB db){  // Gets the topic from the user for adding questions
         System.out.println("What topic will the question be?");
         ArrayList<String> topics = db.getTopics();
@@ -171,6 +189,10 @@ public class Interface { // This is the class that actually runs the program.
         return topic;  // Returns result
     }
 
+    /**
+     * Method to create an instance of a Short Answer Question
+     * @param db Instance of the DB class
+     */
     public static void createShortAns(DB db){ // Method to add Short Answer Question
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
         System.out.println("Enter title"); // Get details from user
@@ -181,6 +203,11 @@ public class Interface { // This is the class that actually runs the program.
         db.shortAnsQuestionSave(title, topic, example); // Pass through to DB manager
     }
 
+
+    /**
+     * Method to create an instance of a Multiple Choice Question
+     * @param db Instance of the DB class
+     */
     public static void createMulChoice(DB db) { // Method to create Multiple Choice question
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
         System.out.println("Enter title");  // Get details from user
