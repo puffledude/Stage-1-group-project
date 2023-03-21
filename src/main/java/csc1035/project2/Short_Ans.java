@@ -6,23 +6,23 @@ import javax.persistence.Entity;
 
 @Entity(name = "SAQUESTION")
 public class Short_Ans extends Question{
-    public Short_Ans(String title, String topic, String example){
+    public Short_Ans(String title, String topic, String answer){
         super(title,topic);
-        this.example = example;
+        this.answer = answer;
     }
     @Column
-    private String example;
+    private String answer;
 
     public Short_Ans() {
 
     }
 
     public String getExample() {
-        return example;
+        return answer;
     }
 
     public void setExample(String example) {
-        this.example = example;
+        this.answer = answer;
     }
 
     @Override
