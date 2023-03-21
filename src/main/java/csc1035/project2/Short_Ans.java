@@ -33,4 +33,3 @@ public class Short_Ans extends Question{
                 '}';
     }
 }
-

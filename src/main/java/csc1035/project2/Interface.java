@@ -95,11 +95,20 @@ public class Interface { // This is the class that actually runs the program.
         }
 
         switch (choice) {
-            case "1" -> db.listMCQs();
-            case "2" -> db.listSAQs();
-            // case "3" -> db.listByTopic();
+            case "1" -> db.listMCQuestions();
+            case "2" -> db.listSAQuestions();
+            case "3" -> printByTopic(db);
             case "4" -> db.listAllQuestions();
         }
+    }
+
+    private static void printByTopic(DB db) {
+        print("----------------------------------------");
+        print("Enter a topic:");
+        for (String topic : db.getTopics())
+            print("- " + topic);
+        choice = scanner.nextLine();
+        db.listTopicQuestions(choice);
     }
 
     private static void createQuiz() {
@@ -195,11 +204,3 @@ public class Interface { // This is the class that actually runs the program.
         int answer = (Integer.parseInt(input.next())) - 1;
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
-}
-
-        /*
-        db.listAllQuestions();
-        db.listSAQuestions();
-        db.listMCQuestions();
-        db.listTopicQuestions("Question x");
-        */
