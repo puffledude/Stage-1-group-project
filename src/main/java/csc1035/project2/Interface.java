@@ -95,8 +95,8 @@ public class Interface { // This is the class that actually runs the program.
         }
 
         switch (choice) {
-            case "1" -> db.listMCQs();
-            case "2" -> db.listSAQs();
+            case "1" -> db.listMCQuestions();
+            case "2" -> db.listSAQuestions();
             // case "3" -> db.listByTopic();
             case "4" -> db.listAllQuestions();
         }
@@ -196,10 +196,3 @@ public class Interface { // This is the class that actually runs the program.
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
 }
-
-        /*
-        db.listAllQuestions();
-        db.listSAQuestions();
-        db.listMCQuestions();
-        db.listTopicQuestions("Question x");
-        */

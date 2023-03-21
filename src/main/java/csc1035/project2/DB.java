@@ -79,8 +79,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTitle() + " | " + item.getTopic());
+            index ++;
         }
         s.close();
         Interface.main(null);
@@ -97,8 +99,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTitle() + " | " + item.getTopic());
+            index ++;
         }
         s.close();
         Interface.main(null);
