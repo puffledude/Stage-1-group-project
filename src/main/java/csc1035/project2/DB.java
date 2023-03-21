@@ -145,7 +145,6 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.close();
         return topics;  // Returns topics
     }
-
     public ArrayList<Question> getQuestions() {
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";
