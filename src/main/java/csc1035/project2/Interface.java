@@ -62,7 +62,7 @@ public class Interface { // This is the class that actually runs the program.
 
             switch (choice) {
                 case "1" -> generateQuiz();
-                case "2" -> createQuiz();
+                case "2" -> createQuiz(db);
                 case "3" -> editQuiz();
                 case "4" -> createQuestion(db);
                 case "5" -> editQuestion();
@@ -99,10 +99,23 @@ public class Interface { // This is the class that actually runs the program.
         }
 
         switch (choice) {
-            case "1" -> db.listMCQuestions();
-            case "2" -> db.listSAQuestions();
-            case "3" -> printByTopic(db);
-            case "4" -> db.listAllQuestions();
+            case "1" -> {
+                db.listMCQuestions();
+                Interface.main(null);
+            }
+            case "2" -> {
+                db.listSAQuestions();
+                Interface.main(null);
+            }
+            case "3" -> {
+                printByTopic(db);
+                Interface.main(null);
+            }
+            case "4" -> {
+                db.listAllQuestions();
+                Interface.main(null);
+            }
+
         }
     }
 
@@ -119,7 +132,40 @@ public class Interface { // This is the class that actually runs the program.
         db.listTopicQuestions(choice);
     }
 
-    private static void createQuiz() {
+    private static void createQuiz(DB db) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            int n = 0;
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            Quiz quiz = new Quiz("Quiz 1");
+            while (n == 0) {
+                db.listAllQuestions();
+                print("Input the number of the quiz or input 0 to cancel");
+                int questionWanted = scanner.nextInt();
+                if (questionWanted == 0){
+                    n=1;
+                }
+                else{
+                    List questions = session.createQuery("FROM QUESTION").list();
+                    Question chosenQuestion = (Question) questions.get(questionWanted - 1);
+                    session.save(quiz);
+                    quiz.getQuestions().add(chosenQuestion);
+
+                }
+
+            }
+
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 
     private static void generateQuiz() {
@@ -158,6 +204,7 @@ public class Interface { // This is the class that actually runs the program.
     }
 
     public static String questionTopic(DB db) {  // Gets the topic from the user for adding questions
+
         System.out.println("Enter a topic from the list, or enter a new one:");
         int index = 1;
         for (String topic : db.getTopics()) {
@@ -172,6 +219,7 @@ public class Interface { // This is the class that actually runs the program.
      * Method to create a Short Answer Question
      * @param db Instance of the DB class
      */
+
     public static void createShortAns(DB db) { // Method to add Short Answer Question
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
         System.out.println("Enter the title:"); // Get details from user
@@ -214,8 +262,10 @@ public class Interface { // This is the class that actually runs the program.
         try {
             answer = (Integer.parseInt(input.next())) - 1;
         } catch (NumberFormatException exception) {
+
             System.out.println("> Error: Enter a valid input.");
         }
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
 }
+
