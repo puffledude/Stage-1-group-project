@@ -58,6 +58,22 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
 
     }
 
+    public void listAllQuizzes(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUIZ";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Quiz> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Quiz item : results) {
+            System.out.println(item);
+        }
+        s.close();
+    }
+
     public void listAllQuestions(){
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";
@@ -152,14 +168,6 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.close();
         return topics;  // Returns topics
     }
-    public ArrayList<Question> getQuestions() {
-        Session s = HibernateUtil.getSessionFactory().openSession();
-        String hql = "FROM QUESTION";
-        s.beginTransaction();
-        Query query = s.createQuery(hql);  // Queries Database
-        List<Question> results = query.list();
-        s.getTransaction().commit();
-        return new ArrayList<>(results);
-    }
+
 
 }

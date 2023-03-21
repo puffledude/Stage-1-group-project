@@ -14,6 +14,8 @@ public class Quiz {
     @Column(name = "Title")
     private String title;
 
+
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "QuizID")
@@ -45,5 +47,12 @@ public class Quiz {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    @Override
+    public String toString() {  // toString override
+        return "Quiz{" +
+                "title='" + getTitle()+ '\'' +
+                '}';
     }
 }

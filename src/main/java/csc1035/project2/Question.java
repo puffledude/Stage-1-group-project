@@ -7,14 +7,22 @@ import java.util.Collection;
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Question {  // Question Class
 
+    @Column(name = "Correct")
+    private boolean correct;
 
-    public Question(String title, String topic){  // Constructor
+    public Question(String title, String topic, boolean correct){  // Constructor
         this.title = title;
-        this.topic = topic;}
+        this.topic = topic;
+        this.correct = correct;
+    }
+
+
+
     @Column(name = "Topic")
     private String topic;  // Each question belongs to a topic
     @Column(name = "Title")
     private String title;  // Each question has a title
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -42,6 +50,14 @@ public class Question {  // Question Class
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public boolean isCorrect() {
+        return correct;
+    }
+
+    public void setCorrect(boolean correct) {
+        this.correct = correct;
     }
 
     /*

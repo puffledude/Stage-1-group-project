@@ -8,7 +8,7 @@ import java.util.*;
 public class Mul_Choice extends Question{  // Subclass of Question
 
     public Mul_Choice(String title, String topic, int answer){  // Constructor
-        super(title,topic);  // Gets title and topic from Question
+        super(title,topic,false);  // Gets title and topic from Question
         this.answer = answer;
     }
 
