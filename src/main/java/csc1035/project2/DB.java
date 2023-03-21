@@ -78,8 +78,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
         s.close();
         Interface.main(null);
@@ -100,7 +102,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         // Print results
         int index = 1;
         for (Question item : results) {
-            System.out.println("[" + index + "] " + item.getTitle() + " | " + item.getTopic());
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
             index ++;
         }
         s.close();
@@ -123,7 +125,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         // Print results
         int index = 1;
         for (Question item : results) {
-            System.out.println("[" + index + "] " + item.getTitle() + " | " + item.getTopic());
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
             index ++;
         }
         s.close();
@@ -140,13 +142,16 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.beginTransaction();
         Query query =  s.createQuery(hql);
 
-        List results = query.list();
+        List<Question> results = query.list();
         s.getTransaction().commit();
 
         // Print results
-        for (Object item : results) {
-            System.out.println(item);
+        int index = 1;
+        for (Question item : results) {
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
+
         s.close();
         Interface.main(null);
     }
