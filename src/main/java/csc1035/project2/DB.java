@@ -122,10 +122,11 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             System.out.println(item);
         }
         s.close();
-        Interface.main(null); }
+        Interface.main(null);
+    }
 
 
-    public ArrayList<String> getTopics(){  // Gets the topics of all questions
+    public ArrayList<String> getTopics() {  // Gets the topics of all questions
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";
         s.beginTransaction();
