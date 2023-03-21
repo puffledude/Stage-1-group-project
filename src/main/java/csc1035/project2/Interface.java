@@ -62,7 +62,7 @@ public class Interface { // This is the class that actually runs the program.
 
             switch (choice) {
                 case "1" -> generateQuiz();
-                case "2" -> createQuiz();
+                case "2" -> createQuiz(db);
                 case "3" -> editQuiz();
                 case "4" -> createQuestion(db);
                 case "5" -> editQuestion();
@@ -95,10 +95,23 @@ public class Interface { // This is the class that actually runs the program.
         }
 
         switch (choice) {
-            case "1" -> db.listMCQuestions();
-            case "2" -> db.listSAQuestions();
-            case "3" -> printByTopic(db);
-            case "4" -> db.listAllQuestions();
+            case "1" -> {
+                db.listMCQuestions();
+                Interface.main(null);
+            }
+            case "2" -> {
+                db.listSAQuestions();
+                Interface.main(null);
+            }
+            case "3" -> {
+                printByTopic(db);
+                Interface.main(null);
+            }
+            case "4" -> {
+                db.listAllQuestions();
+                Interface.main(null);
+            }
+
         }
     }
 
@@ -111,7 +124,40 @@ public class Interface { // This is the class that actually runs the program.
         db.listTopicQuestions(choice);
     }
 
-    private static void createQuiz() {
+    private static void createQuiz(DB db) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            int n = 0;
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            Quiz quiz = new Quiz("Quiz 1");
+            while (n == 0) {
+                db.listAllQuestions();
+                print("Input the number of the quiz or input 0 to cancel");
+                int questionWanted = scanner.nextInt();
+                if (questionWanted == 0){
+                    n=1;
+                }
+                else{
+                    List questions = session.createQuery("FROM QUESTION").list();
+                    Question chosenQuestion = (Question) questions.get(questionWanted - 1);
+                    session.save(quiz);
+                    quiz.getQuestions().add(chosenQuestion);
+
+                }
+
+            }
+
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
     }
 
     private static void generateQuiz() {
@@ -144,34 +190,32 @@ public class Interface { // This is the class that actually runs the program.
         }
     }
 
-    public static String questionTopic(DB db){  // Gets the topic from the user for adding questions
+    public static String questionTopic(DB db) {  // Gets the topic from the user for adding questions
         System.out.println("What topic will the question be?");
         ArrayList<String> topics = db.getTopics();
-        int num =1;
-        for (String topic: topics){  // Outputs list of questions
-            System.out.println("Topic "+ "["+num+"]: " + topic);
-            num+=1;
+        int num = 1;
+        for (String topic : topics) {  // Outputs list of questions
+            System.out.println("Topic " + "[" + num + "]: " + topic);
+            num += 1;
         }
-        System.out.println("New topic"+num);
+        System.out.println("New topic" + num);
         Scanner input = new Scanner(System.in);
         int chosen = Integer.parseInt(input.nextLine());
         String topic = null;
         // Depending on the input, the user chooses either a predefined topic or makes a new one
-        if (chosen<1 || chosen>num){
+        if (chosen < 1 || chosen > num) {
             System.out.println("Invalid input");
             createQuestion(db);
-        }
-        else if(chosen == num){
+        } else if (chosen == num) {
             System.out.println("Enter new topic name");
             topic = input.next();
-        }
-        else {
-            topic = topics.get(chosen-1);
+        } else {
+            topic = topics.get(chosen - 1);
         }
         return topic;  // Returns result
     }
 
-    public static void createShortAns(DB db){ // Method to add Short Answer Question
+    public static void createShortAns(DB db) { // Method to add Short Answer Question
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
         System.out.println("Enter title"); // Get details from user
         String title = input.nextLine();
@@ -202,11 +246,11 @@ public class Interface { // This is the class that actually runs the program.
         }
         System.out.println("Which choice is the answer");
         int answer = 0;
-        try{
+        try {
             answer = (Integer.parseInt(input.next())) - 1;
-        }
-        catch (NumberFormatException exception){
+        } catch (NumberFormatException exception) {
             System.out.println("Invalid input");
         }
-        db.multipleChoiceQuestionSave(title, topic , answer, choices);
+        db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
+}

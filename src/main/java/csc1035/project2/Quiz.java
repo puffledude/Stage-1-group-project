@@ -2,54 +2,48 @@ package csc1035.project2;
 
 import javax.persistence.*;
 import java.util.ArrayList;
+import java.util.Collection;
 
 @Entity(name = "QUIZ")
 public class Quiz {
 
-    public Quiz(String topic){
-        this.contents = new ArrayList<>();
-        this.topic = topic;
+    public Quiz(String title) {
+        this.title = title;
     }
 
-    private ArrayList<Question> contents;
-    @Column(name = "Topic")
-    private String topic;
+    @Column(name = "Title")
+    private String title;
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "QuizID")
     private int QuizID;
 
+    @ManyToMany
+    @JoinTable(
+            name = "QUESTIONS_PER_QUIZ",
+            joinColumns = { @JoinColumn(name = "QuizID") },
+            inverseJoinColumns = { @JoinColumn(name = "QuestID") }
+    )
+    private Collection<Question> questions = new ArrayList<Question>();
+
     public Quiz() {
 
     }
 
-    public ArrayList<Question> getContents() {
-        return contents;
+    public Collection<Question> getQuestions() {
+        return questions;
     }
 
-    public void setContents(ArrayList<Question> contents) {
-        this.contents = contents;
+    public void setQuestions(Collection<Question> questions) {
+        this.questions = questions;
     }
 
-    public String getTopic() {
-        return topic;
+    public String getTitle() {
+        return title;
     }
 
-    public void setTopic(String topic) {
-        this.topic = topic;
-    }
-
-    public Question getQuestion(int number){
-        Question output = this.contents.get(number);
-        return output;
-    }
-
-    public void setQuestion(int number, Question newQuestion){
-        this.contents.set(number, newQuestion);
-    }
-
-    public void addQuestion(Question newQuestion){
-        this.contents.add(newQuestion);
+    public void setTitle(String title) {
+        this.title = title;
     }
 }

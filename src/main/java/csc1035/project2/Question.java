@@ -1,5 +1,7 @@
 package csc1035.project2;
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.Collection;
 
 @Entity(name="QUESTION")
 @Inheritance(strategy = InheritanceType.JOINED)
@@ -18,6 +20,9 @@ public class Question {  // Question Class
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "QuestID")
     private int QuestID;
+
+    @ManyToMany(mappedBy = "questions")
+    private Collection<Quiz> quizzes = new ArrayList<Quiz>();
 
     public Question() {
 

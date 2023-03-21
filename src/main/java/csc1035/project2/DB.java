@@ -66,7 +66,6 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             System.out.println(item);
         }
         s.close();
-        Interface.main(null);
     }
 
     public void listSAQuestions(){
@@ -85,7 +84,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             index ++;
         }
         s.close();
-        Interface.main(null);
+
 
     }
 
@@ -105,7 +104,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             index ++;
         }
         s.close();
-        Interface.main(null);
+
     }
 
     public void listTopicQuestions(String theTopic){
@@ -122,7 +121,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             System.out.println(item);
         }
         s.close();
-        Interface.main(null);
+
     }
 
 
