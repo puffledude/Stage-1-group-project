@@ -162,6 +162,7 @@ public class Interface { // This is the class that actually runs the program.
         int index = 1;
         for (String topic : db.getTopics()) {
             print("[" + index + "] " + topic.toUpperCase());
+            index++;
         }
         choice = scanner.nextLine().toUpperCase();
         return choice;  // Returns result
