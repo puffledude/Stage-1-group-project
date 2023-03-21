@@ -1,0 +1,141 @@
+package csc1035.project2;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.hibernate.query.Query;
+public class DB {  // Acts as a DB manager. Methods to access the database go here
+
+    public void shortAnsQuestionSave(String title, String topic, String example){
+        Short_Ans question = new Short_Ans(title,topic,example);  // Instantiate the object with details
+        Session session = HibernateUtil.getSessionFactory().openSession();  // Save using hibernate
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            session.save(question);
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+    }
+
+    public void multipleChoiceQuestionSave(String title, String topic, int answer, ArrayList<Choice> choices){
+        Mul_Choice question = new Mul_Choice(title, topic, answer);
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            session.beginTransaction();
+            for (Choice choice: choices) { //for loop for adding choices to the database
+                question.getChoice().add(choice);
+                session.save(choice);  // Saves choice to the database
+            }
+            session.save(question);  // Save the question to the database
+            session.getTransaction().commit();
+            session.close();
+            Interface.main(null);
+
+        } catch (HibernateException e) {
+            if (session!=null) session.getTransaction().rollback();
+            e.printStackTrace();
+        } finally {
+            session.close();
+        }
+
+    }
+
+    public void listAllQuestions(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+    }
+
+    public void listSAQuestions(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM SAQUESTION";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+
+    }
+
+    public void listMCQuestions(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM MCQUESTION";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Question item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null);
+    }
+
+    public void listTopicQuestions(String theTopic){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION q where q.topic = '" + theTopic + "'";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Object item : results) {
+            System.out.println(item);
+        }
+        s.close();
+        Interface.main(null); }
+
+
+    public ArrayList<String> getTopics(){  // Gets the topics of all questions
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION";
+        s.beginTransaction();
+        Query query = s.createQuery(hql);  // Queries Database
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+        ArrayList<String> topics = new ArrayList<>();  // makes topics arraylist
+        for (Question question: results){
+            if (!topics.contains(question.getTopic())){  // If the topic is not already in the Arraylist, add it.
+                topics.add(question.getTopic());
+            }
+        }
+        s.close();
+        return topics;  // Returns topics
+    }
+
+}
