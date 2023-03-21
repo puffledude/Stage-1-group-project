@@ -61,7 +61,7 @@ public class Interface { // This is the class that actually runs the program.
             }
 
             switch (choice) {
-                case "1" -> generateQuiz();
+                case "1" -> generateQuiz(db);
                 case "2" -> createQuiz(db);
                 case "3" -> editQuiz();
                 case "4" -> createQuestion(db);
@@ -130,10 +130,10 @@ public class Interface { // This is the class that actually runs the program.
             int n = 0;
             session = HibernateUtil.getSessionFactory().openSession();
             session.beginTransaction();
-            Quiz quiz = new Quiz("Quiz 1");
+            Quiz quiz = new Quiz("Quiz 2");
             while (n == 0) {
                 db.listAllQuestions();
-                print("Input the number of the quiz or input 0 to cancel");
+                print("Input the number of the question or input 0 to cancel");
                 int questionWanted = scanner.nextInt();
                 if (questionWanted == 0){
                     n=1;
@@ -160,8 +160,33 @@ public class Interface { // This is the class that actually runs the program.
         }
     }
 
-    private static void generateQuiz() {
+    private static void generateQuiz(DB db) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        session = HibernateUtil.getSessionFactory().openSession();
+        session.beginTransaction();
+        db.listAllQuizzes();
+        print("Input the number of the quiz");
+        int questionWanted = scanner.nextInt();
+        List quizzes= session.createQuery("FROM QUIZ").list();
+        Quiz chosenQuiz = (Quiz) quizzes.get(questionWanted - 1);
+        Collection<Question> questions = chosenQuiz.getQuestions();
+        for (Question q: questions) {
+            if (q instanceof Short_Ans){
+                ((Short_Ans) q).takeQuestion();
+            };
+        }
+
+
+
+
+        session.getTransaction().commit();
+        session.close();
+        Interface.main(null);
+
+
+
     }
+
 
     private static void editQuiz() {
     }
