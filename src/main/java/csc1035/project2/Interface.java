@@ -181,7 +181,9 @@ public class Interface { // This is the class that actually runs the program.
         for (Question q: questions) {
             if (q instanceof Short_Ans){
                 ((Short_Ans) q).takeQuestion();
-            };
+            }
+            if (q instanceof Mul_Choice)
+                ((Mul_Choice) q).takeQuestion();
         }
 
 
