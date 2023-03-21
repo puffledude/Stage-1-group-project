@@ -199,7 +199,7 @@ public class Interface { // This is the class that actually runs the program.
         catch (NumberFormatException exception){
             System.out.println("Invalid input");
         }
-        db.multipleChoiceQuestionSave(title, topic, answer, choices);
+        db.multipleChoiceQuestionSave(title, topic , answer, choices);
     }
 }
 
