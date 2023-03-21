@@ -9,8 +9,14 @@ import java.util.List;
 import org.hibernate.query.Query;
 public class DB {  // Acts as a DB manager. Methods to access the database go here
 
-    public void shortAnsQuestionSave(String title, String topic, String example){
-        Short_Ans question = new Short_Ans(title,topic,example);  // Instantiate the object with details
+    /**
+     * Saves a Short Answer Question to the database
+     * @param title Title of the Question. E.G "What is "2+2"
+     * @param topic Topic of the question
+     * @param answer Answer of the question
+     */
+    public void shortAnsQuestionSave(String title, String topic, String answer){
+        Short_Ans question = new Short_Ans(title,topic,answer);  // Instantiate the object with details
         Session session = HibernateUtil.getSessionFactory().openSession();  // Save using hibernate
         try {
             session = HibernateUtil.getSessionFactory().openSession();
@@ -62,8 +68,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
         s.close();
         Interface.main(null);
@@ -79,8 +87,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
         s.close();
         Interface.main(null);
@@ -97,8 +107,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
         s.close();
         Interface.main(null);
@@ -110,17 +122,45 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.beginTransaction();
         Query query =  s.createQuery(hql);
 
-        List results = query.list();
+        List<Question> results = query.list();
         s.getTransaction().commit();
 
         // Print results
-        for (Object item : results) {
-            System.out.println(item);
+        int index = 1;
+        for (Question item : results) {
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
+        }
+
+        s.close();
+        Interface.main(null);
+    }
+
+
+    public ArrayList<String> getTopics() {  // Gets the topics of all questions
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION";
+        s.beginTransaction();
+        Query query = s.createQuery(hql);  // Queries Database
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+        ArrayList<String> topics = new ArrayList<>();  // makes topics arraylist
+        for (Question question: results){
+            if (!topics.contains(question.getTopic())){  // If the topic is not already in the Arraylist, add it.
+                topics.add(question.getTopic());
+            }
         }
         s.close();
-        Interface.main(null); }
+        return topics;  // Returns topics
+    }
+    public ArrayList<Question> getQuestions() {
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUESTION";
+        s.beginTransaction();
+        Query query = s.createQuery(hql);  // Queries Database
+        List<Question> results = query.list();
+        s.getTransaction().commit();
+        return new ArrayList<>(results);
+    }
 
 }
-
-
-

@@ -6,7 +6,7 @@ import javax.persistence.*;
 public class Question {  // Question Class
 
 
-    public Question(String topic, String title){  // Constructor
+    public Question(String title, String topic){  // Constructor
         this.title = title;
         this.topic = topic;}
     @Column(name = "Topic")
@@ -38,11 +38,9 @@ public class Question {  // Question Class
     public void setTitle(String title) {
         this.title = title;
     }
-    
-    public Question getId() { //Ignore
-    
-    
-    
-    }
-}
 
+    /*
+    public Question getId() {
+    }
+     */
+}

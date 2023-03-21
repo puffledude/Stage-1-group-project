@@ -52,5 +52,4 @@ public class Quiz {
     public void addQuestion(Question newQuestion){
         this.contents.add(newQuestion);
     }
-
 }
