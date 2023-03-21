@@ -74,6 +74,10 @@ public class Interface { // This is the class that actually runs the program.
         print("> Terminating program.");
     }
 
+    /**
+     * Method to list all questions in the database
+     * @param db Instance of the DB class
+     */
     private static void listQuestions(DB db) {
 
         print("----------------------------------------");
@@ -115,6 +119,10 @@ public class Interface { // This is the class that actually runs the program.
         }
     }
 
+    /**
+     * Prints all questions related to a topic
+     * @param db Instance of the DB class
+     */
     private static void printByTopic(DB db) {
         print("----------------------------------------");
         print("Enter a topic:");
@@ -194,6 +202,11 @@ public class Interface { // This is the class that actually runs the program.
     private static void editQuestion() {
     }
 
+    /**
+     * Method to start adding questions to the database
+     * @param db Instance of the DB class
+     */
+
     public static void createQuestion(DB db) { // Method to start the question creation process
         System.out.println("What sort of question would you like to add?");
         System.out.println("[1] Multiple Choice");
@@ -216,66 +229,68 @@ public class Interface { // This is the class that actually runs the program.
     }
 
     public static String questionTopic(DB db) {  // Gets the topic from the user for adding questions
-        System.out.println("What topic will the question be?");
-        ArrayList<String> topics = db.getTopics();
-        int num = 1;
-        for (String topic : topics) {  // Outputs list of questions
-            System.out.println("Topic " + "[" + num + "]: " + topic);
-            num += 1;
+
+        System.out.println("Enter a topic from the list, or enter a new one:");
+        int index = 1;
+        for (String topic : db.getTopics()) {
+            print("[" + index + "] " + topic.toUpperCase());
+            index++;
         }
-        System.out.println("New topic" + num);
-        Scanner input = new Scanner(System.in);
-        int chosen = Integer.parseInt(input.nextLine());
-        String topic = null;
-        // Depending on the input, the user chooses either a predefined topic or makes a new one
-        if (chosen < 1 || chosen > num) {
-            System.out.println("Invalid input");
-            createQuestion(db);
-        } else if (chosen == num) {
-            System.out.println("Enter new topic name");
-            topic = input.next();
-        } else {
-            topic = topics.get(chosen - 1);
-        }
-        return topic;  // Returns result
+        choice = scanner.nextLine().toUpperCase();
+        return choice;  // Returns result
     }
+
+    /**
+     * Method to create a Short Answer Question
+     * @param db Instance of the DB class
+     */
 
     public static void createShortAns(DB db) { // Method to add Short Answer Question
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
-        System.out.println("Enter title"); // Get details from user
+        System.out.println("Enter the title:"); // Get details from user
         String title = input.nextLine();
         String topic = questionTopic(db);
-        System.out.println("Enter example answer");
+        System.out.println("Enter example answer:");
         String example = input.next();
         db.shortAnsQuestionSave(title, topic, example); // Pass through to DB manager
+        System.out.println("Enter answer");
+        String answer = input.next();
+        db.shortAnsQuestionSave(title, topic, answer); // Pass through to DB manager
     }
 
+
+    /**
+     * Method to create an instance of a Multiple Choice Question
+     * @param db Instance of the DB class
+     */
     public static void createMulChoice(DB db) { // Method to create Multiple Choice question
         Scanner input = new Scanner(System.in).useDelimiter("\n");  // User input scanner
-        System.out.println("Enter title");  // Get details from user
+        System.out.println("Enter title:");  // Get details from user
         String title = input.nextLine();
         String topic = questionTopic(db);
-        System.out.println("Enter number of choices");
+        System.out.println("Enter number of answers:");
         int choice_num = 0;
         try {  // Try and catch to ensure users can't input strings into an int
             choice_num = Integer.parseInt(input.next());
         } catch (NumberFormatException exception) {
-            System.out.println("Not a valid input, please re-enter your inputs");
+            System.out.println("> Error: Enter a valid input.");
             createMulChoice(db);
         }
         ArrayList<Choice> choices = new ArrayList<>();
         for (int i = 0; i < choice_num; i++) {
-            System.out.println("Enter choice: " + (i + 1));
+            System.out.println("Enter answer " + (i + 1) + ":");
             Choice current = new Choice(input.next());
             choices.add(current);
         }
-        System.out.println("Which choice is the answer");
+        System.out.println("Enter correct answer number:");
         int answer = 0;
         try {
             answer = (Integer.parseInt(input.next())) - 1;
         } catch (NumberFormatException exception) {
-            System.out.println("Invalid input");
+
+            System.out.println("> Error: Enter a valid input.");
         }
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
 }
+

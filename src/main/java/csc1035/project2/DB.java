@@ -9,8 +9,14 @@ import java.util.List;
 import org.hibernate.query.Query;
 public class DB {  // Acts as a DB manager. Methods to access the database go here
 
-    public void shortAnsQuestionSave(String title, String topic, String example){
-        Short_Ans question = new Short_Ans(title,topic,example);  // Instantiate the object with details
+    /**
+     * Saves a Short Answer Question to the database
+     * @param title Title of the Question. E.G "What is "2+2"
+     * @param topic Topic of the question
+     * @param answer Answer of the question
+     */
+    public void shortAnsQuestionSave(String title, String topic, String answer){
+        Short_Ans question = new Short_Ans(title,topic,answer);  // Instantiate the object with details
         Session session = HibernateUtil.getSessionFactory().openSession();  // Save using hibernate
         try {
             session = HibernateUtil.getSessionFactory().openSession();
@@ -78,8 +84,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
         s.close();
     }
@@ -96,7 +104,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         // Print results
         int index = 1;
         for (Question item : results) {
-            System.out.println("[" + index + "] " + item.getTitle() + " | " + item.getTopic());
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
             index ++;
         }
         s.close();
@@ -116,7 +124,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         // Print results
         int index = 1;
         for (Question item : results) {
-            System.out.println("[" + index + "] " + item.getTitle() + " | " + item.getTopic());
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
             index ++;
         }
         s.close();
@@ -129,13 +137,16 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.beginTransaction();
         Query query =  s.createQuery(hql);
 
-        List results = query.list();
+        List<Question> results = query.list();
         s.getTransaction().commit();
 
         // Print results
-        for (Object item : results) {
-            System.out.println(item);
+        int index = 1;
+        for (Question item : results) {
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
+
         s.close();
 
     }
