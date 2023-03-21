@@ -185,10 +185,17 @@ public class Interface { // This is the class that actually runs the program.
             if (q instanceof Mul_Choice)
                 ((Mul_Choice) q).takeQuestion();
         }
-
-
-
-
+        System.out.println("QUIZ REPORT - " + chosenQuiz.getTitle());
+        int n = 1;
+        for (Question q: questions) {
+            System.out.println("Question [" + n + "] " + q.getTitle());
+            if (q.isCorrect()) {
+                System.out.println("Result: Correct");
+            } else {
+                System.out.println("Result: Incorrect");
+            }
+            n += 1;
+        }
         session.getTransaction().commit();
         session.close();
         Interface.main(null);
