@@ -62,8 +62,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Question item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item.getTopic() + " | " + item.getTitle());
+            index ++;
         }
         s.close();
         Interface.main(null);
