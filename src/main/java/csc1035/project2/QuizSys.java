@@ -28,6 +28,7 @@ public class QuizSys {
             }
         }
     }
+
     public void deleteQuestion(Question question) {
         List<Question> questions = questionByTopic.get(question.getTopic());
         for (int i = 0; i < questions.size(); i++) {
@@ -36,10 +37,11 @@ public class QuizSys {
                 break;
             }
         }
+
     public List<Question> getQuestionByTopic(String topic){
         return questionsByTopic.get(Topic);
     }
-
+    
     public List<Question> getQuestionByTopic(String topic) {
         return questionByTopic.get(topic);
     }
