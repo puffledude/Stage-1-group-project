@@ -162,17 +162,17 @@ public class Interface { // This is the class that actually runs the program.
         int index = 1;
         for (String topic : db.getTopics()) {
             print("[" + index + "] " + topic.toUpperCase());
+            index++;
         }
         choice = scanner.nextLine().toUpperCase();
         return choice;  // Returns result
     }
 
-    public static void createShortAns(DB db) { // Method to add Short Answer Question
     /**
      * Method to create a Short Answer Question
      * @param db Instance of the DB class
      */
-    public static void createShortAns(DB db){ // Method to add Short Answer Question
+    public static void createShortAns(DB db) { // Method to add Short Answer Question
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
         System.out.println("Enter the title:"); // Get details from user
         String title = input.nextLine();
@@ -217,11 +217,5 @@ public class Interface { // This is the class that actually runs the program.
             System.out.println("> Error: Enter a valid input.");
         }
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
-    }
-}
-        catch (NumberFormatException exception){
-            System.out.println("Invalid input");
-        }
-        db.multipleChoiceQuestionSave(title, topic , answer, choices);
     }
 }
