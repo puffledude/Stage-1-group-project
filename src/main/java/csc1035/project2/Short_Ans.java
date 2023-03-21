@@ -37,11 +37,13 @@ public class Short_Ans extends Question{
 
     public void takeQuestion(){
         int n = 0;
+        scanner.nextLine();
         System.out.println(getTitle());
         String givenAnswer = scanner.nextLine();
+        System.out.println(givenAnswer);
+        System.out.println("Your answer is: " + givenAnswer);
 
-        while(n==0) {
-            System.out.println("Your answer is: " + givenAnswer);
+
             System.out.println("The actual answer is: " + getAnswer());
             System.out.println("Did you get it right?" + '\n' +
                     "[1] - Yes" + '\n' +
@@ -63,5 +65,5 @@ public class Short_Ans extends Question{
             }
         }
 
-    }
+
 }
