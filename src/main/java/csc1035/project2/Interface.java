@@ -97,7 +97,7 @@ public class Interface { // This is the class that actually runs the program.
         switch (choice) {
             case "1" -> db.listMCQuestions();
             case "2" -> db.listSAQuestions();
-            // case "3" -> db.listByTopic();
+            case "3" -> db.listTopicQuestions();
             case "4" -> db.listAllQuestions();
         }
     }
