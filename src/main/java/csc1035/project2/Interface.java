@@ -209,4 +209,4 @@ public class Interface { // This is the class that actually runs the program.
             System.out.println("Invalid input");
         }
         db.multipleChoiceQuestionSave(title, topic , answer, choices);
-    }
+    }}
