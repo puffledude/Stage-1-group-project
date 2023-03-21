@@ -95,8 +95,8 @@ public class Interface { // This is the class that actually runs the program.
         }
 
         switch (choice) {
-            case "1" -> db.listMCQs();
-            case "2" -> db.listSAQs();
+            case "1" -> db.listMCQuestions();
+            case "2" -> db.listSAQuestions();
             // case "3" -> db.listByTopic();
             case "4" -> db.listAllQuestions();
         }
@@ -192,7 +192,13 @@ public class Interface { // This is the class that actually runs the program.
             choices.add(current);
         }
         System.out.println("Which choice is the answer");
-        int answer = (Integer.parseInt(input.next())) - 1;
+        int answer = 0;
+        try{
+            answer = (Integer.parseInt(input.next())) - 1;
+        }
+        catch (NumberFormatException exception){
+            System.out.println("Invalid input");
+        }
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
 }
