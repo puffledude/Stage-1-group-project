@@ -201,6 +201,12 @@ public class Interface { // This is the class that actually runs the program.
             choices.add(current);
         }
         System.out.println("Which choice is the answer");
-        int answer = (Integer.parseInt(input.next())) - 1;
-        db.multipleChoiceQuestionSave(title, topic, answer, choices);
+        int answer = 0;
+        try{
+            answer = (Integer.parseInt(input.next())) - 1;
+        }
+        catch (NumberFormatException exception){
+            System.out.println("Invalid input");
+        }
+        db.multipleChoiceQuestionSave(title, topic , answer, choices);
     }
