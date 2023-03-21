@@ -190,7 +190,7 @@ public class Interface { // This is the class that actually runs the program.
     }
 
     /**
-     * Method to create an instance of a Short Answer Question
+     * Method to create a Short Answer Question
      * @param db Instance of the DB class
      */
     public static void createShortAns(DB db){ // Method to add Short Answer Question
@@ -198,9 +198,9 @@ public class Interface { // This is the class that actually runs the program.
         System.out.println("Enter title"); // Get details from user
         String title = input.nextLine();
         String topic = questionTopic(db);
-        System.out.println("Enter example answer");
-        String example = input.next();
-        db.shortAnsQuestionSave(title, topic, example); // Pass through to DB manager
+        System.out.println("Enter answer");
+        String answer = input.next();
+        db.shortAnsQuestionSave(title, topic, answer); // Pass through to DB manager
     }
 
 
