@@ -140,7 +140,7 @@ public class Interface { // This is the class that actually runs the program.
         print("[2] Randomly generated");
         validate = false;
         while (!validate) { // Asks the user to select an option until they enter a valid input.
-            validChoices = Arrays.asList("1", "2", "3", "4");
+            validChoices = Arrays.asList("1", "2");
             choice = scanner.nextLine();
             if (validChoices.contains(choice)) {
                 validate = true;
@@ -186,85 +186,223 @@ public class Interface { // This is the class that actually runs the program.
                 }
             }
             case "2" -> {
-                print("What question type(s) do you want?" +'\n'
-                 + "[1] Multiple Choice" + '\n' +
-                        "[2] Short Answer" + '\n' +
-                        "[3] Both");
-                int numQuestions = scanner.nextInt();
+                int numQuestions = questionTypeWanted();
                 switch (numQuestions){
                     case 1 -> {
-                        print("Do you only want questions of a specific topic?: "+ '\n' +
-                                "[1] Yes" + '\n' + "[2] No");
-                        int specTopic = scanner.nextInt();
+                        int specTopic = questionTopicWanted();
                         switch (specTopic){
-                            case 1 -> {
-                                String theTopic = questionTopic(db);
-                                print("Do you want only incorrect questions? "+ '\n' +
-                                    "[1] Yes" + '\n' + "[2] No");
-                                int incQuestions = scanner.nextInt();
-                                switch  (incQuestions){
-                                    case 1 -> {
-                                        Session session = HibernateUtil.getSessionFactory().openSession();
-                                        session = HibernateUtil.getSessionFactory().openSession();
-                                        session.beginTransaction();
-                                        List questions = session.createQuery("FROM MCQUESTION m WHERE m.topic '" + theTopic + "' AND m.correct = 0").list();
-                                        print(String.valueOf(questions));
-                                        print("How many questions do you want?");
-                                    }
-                                    case 2 -> {}
-                                    }
-                                    }
-
-
                             case 2 -> {
-                                print("Do you want only incorrect questions? "+ '\n' +
-                                    "[1] Yes" + '\n' + "[2] No");
-                                int incQuestions = scanner.nextInt();
+                                int incQuestions = incorrectQuestionsWanted();
                                 switch  (incQuestions){
                                     case 1 -> {
                                         Session session = HibernateUtil.getSessionFactory().openSession();
                                         session = HibernateUtil.getSessionFactory().openSession();
                                         session.beginTransaction();
                                         List questions = session.createQuery("FROM MCQUESTION m WHERE m.correct = false ").list();
-                                        print(String.valueOf(questions));
-                                        print("How many questions do you want? Maximum of:" + questions.size());
-                                        int numOfQuestions = scanner.nextInt();
-                                        Quiz quiz = new Quiz("title");
-                                        int n = 0;
-                                        List alreadyUsed = new ArrayList();
-                                        while (n < numOfQuestions) {
-                                            print("Here");
-                                            int min = 1;
-                                            int max = questions.size() + 1;
-                                            Random random = new Random();
-                                            int randNum = random.nextInt(max - min) + min;
-                                            print(String.valueOf(randNum));
-                                            if (alreadyUsed.contains(randNum)){
-
-                                            }else{
-                                                Question chosenQuestion = (Question) questions.get(randNum - 1);
-                                                session.save(quiz);
-                                                quiz.getQuestions().add(chosenQuestion);
-                                                alreadyUsed.add(randNum);
-                                                n += 1;
-                                            }
-
-                                        }
-                                        session.getTransaction().commit();
-                                        session.close();
-                                        Interface.main(null);
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
                                     }
 
-                                    case 2 -> {}
+                                    case 2 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM MCQUESTION m").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+
+
+
+
+                                    }
                                 }
+                            }
+                            case 1 -> {
+                                String questionTopic = specificQuestionTopicWanted(db);
+                                int incQuestions = incorrectQuestionsWanted();
+                                switch (incQuestions){
+                                    case 1 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM MCQUESTION m WHERE m.correct = false AND m.topic ='" + questionTopic + "'").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+
+                                    }
+                                    case 2 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM MCQUESTION m WHERE m.topic ='" + questionTopic + "'").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+                                    }
+                                }
+
+
+                            }
+                        }
+                    }
+
+
+                    case 2 -> {
+                        int specTopic = questionTopicWanted();
+                        switch (specTopic) {
+                            case 2 -> {
+                                int incQuestions = incorrectQuestionsWanted();
+                                switch (incQuestions) {
+                                    case 1 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM SAQUESTION s WHERE s.correct = false ").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+                                    }
+
+                                    case 2 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM SAQUESTION s").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+
+
+                                    }
+                                }
+                            }
+                            case 1 -> {
+                                String questionTopic = specificQuestionTopicWanted(db);
+                                int incQuestions = incorrectQuestionsWanted();
+                                switch (incQuestions) {
+                                    case 1 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM SAQUESTION s WHERE s.correct = false AND s.topic ='" + questionTopic + "'").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+
+                                    }
+                                    case 2 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM SAQUESTION s WHERE s.topic ='" + questionTopic + "'").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+                                    }
+                                }
+
+
+                            }
+                        }
+                    }
+                    case 3 -> {
+                        int specTopic = questionTopicWanted();
+                        switch (specTopic) {
+                            case 2 -> {
+                                int incQuestions = incorrectQuestionsWanted();
+                                switch (incQuestions) {
+                                    case 1 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM QUESTION q WHERE q.correct = false ").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+                                    }
+
+                                    case 2 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM QUESTION q").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+
+
+                                    }
+                                }
+                            }
+                            case 1 -> {
+                                String questionTopic = specificQuestionTopicWanted(db);
+                                int incQuestions = incorrectQuestionsWanted();
+                                switch (incQuestions) {
+                                    case 1 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM QUESTION q WHERE q.correct = false AND q.topic ='" + questionTopic + "'").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+
+                                    }
+                                    case 2 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM QUESTION q WHERE q.topic ='" + questionTopic + "'").list();
+                                        int numOfQuestions = questionAmountWanted(questions);
+                                        scanner.nextLine();
+                                        print("What is the title of this quiz?");
+                                        String title = scanner.nextLine();
+                                        Quiz quiz = new Quiz(title);
+                                        createRandomQuiz(numOfQuestions, questions, quiz, session);
+                                    }
+                                }
+
+
                             }
                         }
 
-                    }
-                    case 2 -> {
-
-                    }
-                    case 3 -> {}
+                        }
                     default -> {
                         print("Invalid option");
                     }
@@ -275,6 +413,69 @@ public class Interface { // This is the class that actually runs the program.
             }
         }
     }
+
+    public static int questionTypeWanted(){
+        print("What question type(s) do you want?" +'\n'
+                + "[1] Multiple Choice" + '\n' +
+                "[2] Short Answer" + '\n' +
+                "[3] Both");
+        int numQuestions = scanner.nextInt();
+        return numQuestions;
+
+    }
+
+    public static int questionTopicWanted(){
+        scanner.nextLine();
+        print("Do you only want questions of a specific topic?: "+ '\n' +
+                "[1] Yes" + '\n' + "[2] No");
+        int specTopic = scanner.nextInt();
+        return specTopic;
+    }
+
+    public static String specificQuestionTopicWanted(DB db){
+        scanner.nextLine();
+        String specTopic = questionTopic(db);
+        return specTopic;
+    }
+
+    public static int incorrectQuestionsWanted(){
+        print("Do you want only incorrect questions? "+ '\n' +
+                "[1] Yes" + '\n' + "[2] No");
+        int incQuestions = scanner.nextInt();
+        return incQuestions;
+    }
+
+    public static int questionAmountWanted(List questions){
+        print("How many questions do you want? Maximum of:" + questions.size());
+        int numOfQuestions = scanner.nextInt();
+        return numOfQuestions;
+    }
+
+    public static void createRandomQuiz(int numOfQuestions, List questions, Quiz quiz, Session session){
+        int n = 0;
+        List alreadyUsed = new ArrayList();
+        while (n < numOfQuestions) {
+            int min = 1;
+            int max = questions.size() + 1;
+            Random random = new Random();
+            int randNum = random.nextInt(max - min) + min;
+            if (alreadyUsed.contains(randNum)){
+
+            }else{
+                Question chosenQuestion = (Question) questions.get(randNum - 1);
+                session.save(quiz);
+                quiz.getQuestions().add(chosenQuestion);
+                alreadyUsed.add(randNum);
+                n += 1;
+            }
+
+        }
+        session.getTransaction().commit();
+        session.close();
+        Interface.main(null);
+    }
+
+
 
     private static void generateQuiz(DB db) {
         Session session = HibernateUtil.getSessionFactory().openSession();
