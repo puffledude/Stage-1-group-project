@@ -498,6 +498,16 @@ public class Interface { // This is the class that actually runs the program.
             if (q instanceof Mul_Choice)
                 ((Mul_Choice) q).takeQuestion();
         }
+        float counter = 0;
+        float correct = 0;
+        for (Question q: questions){
+            counter ++;
+            if (q.isCorrect()){
+                correct ++;
+            }
+        }
+        float finalPercentage = (correct/counter)*100;
+
         System.out.println("QUIZ REPORT - " + chosenQuiz.getTitle());
         int n = 1;
         for (Question q: questions) {
@@ -509,6 +519,8 @@ public class Interface { // This is the class that actually runs the program.
             }
             n += 1;
         }
+        print("Quiz percentage: " + finalPercentage + "%");
+        chosenQuiz.setPercent(finalPercentage);
         session.getTransaction().commit();
         session.close();
         Interface.main(null);
