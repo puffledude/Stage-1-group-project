@@ -353,7 +353,25 @@ public class Interface { // This is the class that actually runs the program.
             print("[" + index + "] " + topic.toUpperCase());
             index++;
         }
-        choice = scanner.nextLine().toUpperCase();
+        System.out.println("[" + index + "] "+ "New Topic");
+        int num =0;
+        String choice = null;
+        try{
+            num = Integer.parseInt(scanner.nextLine());
+        }
+        catch (NumberFormatException exception){
+            System.out.println("Invalid input");
+        }
+        if (num <= 0 || num> index){
+            System.out.println("Invalid input");
+        }
+        else if (num < index){
+            choice = db.getTopics().get(num-1);
+        }
+        else{
+            System.out.println("Enter new Topic");
+            choice = scanner.next();
+        }
         return choice;  // Returns result
     }
 
