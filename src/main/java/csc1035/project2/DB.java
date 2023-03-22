@@ -77,8 +77,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.getTransaction().commit();
 
         // Print results
+        int index = 1;
         for (Quiz item : results) {
-            System.out.println(item);
+            System.out.println("[" + index + "] " + item);
+            index++;
         }
         s.close();
     }
