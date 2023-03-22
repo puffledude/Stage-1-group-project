@@ -6,6 +6,7 @@ import org.hibernate.transform.Transformers;
 import csc1035.project2.Question;
 
 
+
 import javax.persistence.criteria.CriteriaBuilder;
 import java.util.*;
 import java.util.Arrays;
@@ -61,8 +62,8 @@ public class Interface { // This is the class that actually runs the program.
             }
 
             switch (choice) {
-                case "1" -> generateQuiz();
-                case "2" -> createQuiz();
+                case "1" -> generateQuiz(db);
+                case "2" -> createQuiz(db);
                 case "3" -> editQuiz();
                 case "4" -> createQuestion(db);
                 case "5" -> editQuestion();
@@ -99,10 +100,23 @@ public class Interface { // This is the class that actually runs the program.
         }
 
         switch (choice) {
-            case "1" -> db.listMCQuestions();
-            case "2" -> db.listSAQuestions();
-            case "3" -> printByTopic(db);
-            case "4" -> db.listAllQuestions();
+            case "1" -> {
+                db.listMCQuestions();
+                Interface.main(null);
+            }
+            case "2" -> {
+                db.listSAQuestions();
+                Interface.main(null);
+            }
+            case "3" -> {
+                printByTopic(db);
+                Interface.main(null);
+            }
+            case "4" -> {
+                db.listAllQuestions();
+                Interface.main(null);
+            }
+
         }
     }
 
@@ -119,11 +133,185 @@ public class Interface { // This is the class that actually runs the program.
         db.listTopicQuestions(choice);
     }
 
-    private static void createQuiz() {
+    private static void createQuiz(DB db) {
+        print("----------------------------------------");
+        print("What type of quiz do you want to make?:");
+        print("[1] Custom Quiz");
+        print("[2] Randomly generated");
+        validate = false;
+        while (!validate) { // Asks the user to select an option until they enter a valid input.
+            validChoices = Arrays.asList("1", "2", "3", "4");
+            choice = scanner.nextLine();
+            if (validChoices.contains(choice)) {
+                validate = true;
+            } else {
+                print("> Error: Enter a valid input.");
+            }
+        }
+        switch (choice) {
+            case "1" -> {
+                Session session = HibernateUtil.getSessionFactory().openSession();
+                try {
+                    int n = 0;
+                    session = HibernateUtil.getSessionFactory().openSession();
+                    session.beginTransaction();
+                    System.out.println("What is the title for this quiz: ");
+                    String title = scanner.nextLine();
+                    Quiz quiz = new Quiz(title);
+                    while (n == 0) {
+                        db.listAllQuestions();
+                        print("Input the number of the question or input 0 to cancel");
+                        int questionWanted = scanner.nextInt();
+                        if (questionWanted == 0) {
+                            n = 1;
+                        } else {
+                            List questions = session.createQuery("FROM QUESTION").list();
+                            Question chosenQuestion = (Question) questions.get(questionWanted - 1);
+                            session.save(quiz);
+                            quiz.getQuestions().add(chosenQuestion);
+
+                        }
+
+                    }
+
+                    session.getTransaction().commit();
+                    session.close();
+                    Interface.main(null);
+
+                } catch (HibernateException e) {
+                    if (session != null) session.getTransaction().rollback();
+                    e.printStackTrace();
+                } finally {
+                    session.close();
+                }
+            }
+            case "2" -> {
+                print("What question type(s) do you want?" +'\n'
+                 + "[1] Multiple Choice" + '\n' +
+                        "[2] Short Answer" + '\n' +
+                        "[3] Both");
+                int numQuestions = scanner.nextInt();
+                switch (numQuestions){
+                    case 1 -> {
+                        print("Do you only want questions of a specific topic?: "+ '\n' +
+                                "[1] Yes" + '\n' + "[2] No");
+                        int specTopic = scanner.nextInt();
+                        switch (specTopic){
+                            case 1 -> {
+                                String theTopic = questionTopic(db);
+                                print("Do you want only incorrect questions? "+ '\n' +
+                                    "[1] Yes" + '\n' + "[2] No");
+                                int incQuestions = scanner.nextInt();
+                                switch  (incQuestions){
+                                    case 1 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM MCQUESTION m WHERE m.topic '" + theTopic + "' AND m.correct = 0").list();
+                                        print(String.valueOf(questions));
+                                        print("How many questions do you want?");
+                                    }
+                                    case 2 -> {}
+                                    }
+                                    }
+
+
+                            case 2 -> {
+                                print("Do you want only incorrect questions? "+ '\n' +
+                                    "[1] Yes" + '\n' + "[2] No");
+                                int incQuestions = scanner.nextInt();
+                                switch  (incQuestions){
+                                    case 1 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM MCQUESTION m WHERE m.correct = false ").list();
+                                        print(String.valueOf(questions));
+                                        print("How many questions do you want? Maximum of:" + questions.size());
+                                        int numOfQuestions = scanner.nextInt();
+                                        Quiz quiz = new Quiz("title");
+                                        int n = 0;
+                                        List alreadyUsed = new ArrayList();
+                                        while (n < numOfQuestions) {
+                                            print("Here");
+                                            int min = 1;
+                                            int max = questions.size() + 1;
+                                            Random random = new Random();
+                                            int randNum = random.nextInt(max - min) + min;
+                                            print(String.valueOf(randNum));
+                                            if (alreadyUsed.contains(randNum)){
+
+                                            }else{
+                                                Question chosenQuestion = (Question) questions.get(randNum - 1);
+                                                session.save(quiz);
+                                                quiz.getQuestions().add(chosenQuestion);
+                                                alreadyUsed.add(randNum);
+                                                n += 1;
+                                            }
+
+                                        }
+                                        session.getTransaction().commit();
+                                        session.close();
+                                        Interface.main(null);
+                                    }
+
+                                    case 2 -> {}
+                                }
+                            }
+                        }
+
+                    }
+                    case 2 -> {
+
+                    }
+                    case 3 -> {}
+                    default -> {
+                        print("Invalid option");
+                    }
+
+
+                }
+
+            }
+        }
     }
 
-    private static void generateQuiz() {
+    private static void generateQuiz(DB db) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        session = HibernateUtil.getSessionFactory().openSession();
+        session.beginTransaction();
+        db.listAllQuizzes();
+        print("Input the number of the quiz");
+        int questionWanted = scanner.nextInt();
+        List quizzes= session.createQuery("FROM QUIZ").list();
+        Quiz chosenQuiz = (Quiz) quizzes.get(questionWanted - 1);
+        Collection<Question> questions = chosenQuiz.getQuestions();
+        for (Question q: questions) {
+            if (q instanceof Short_Ans){
+                ((Short_Ans) q).takeQuestion();
+            }
+            if (q instanceof Mul_Choice)
+                ((Mul_Choice) q).takeQuestion();
+        }
+        System.out.println("QUIZ REPORT - " + chosenQuiz.getTitle());
+        int n = 1;
+        for (Question q: questions) {
+            System.out.println("Question [" + n + "] " + q.getTitle());
+            if (q.isCorrect()) {
+                System.out.println("Result: Correct");
+            } else {
+                System.out.println("Result: Incorrect");
+            }
+            n += 1;
+        }
+        session.getTransaction().commit();
+        session.close();
+        Interface.main(null);
+
+
+
     }
+
 
     private static void editQuiz() {
     }
@@ -158,6 +346,7 @@ public class Interface { // This is the class that actually runs the program.
     }
 
     public static String questionTopic(DB db) {  // Gets the topic from the user for adding questions
+
         System.out.println("Enter a topic from the list, or enter a new one:");
         int index = 1;
         for (String topic : db.getTopics()) {
@@ -172,6 +361,7 @@ public class Interface { // This is the class that actually runs the program.
      * Method to create a Short Answer Question
      * @param db Instance of the DB class
      */
+
     public static void createShortAns(DB db) { // Method to add Short Answer Question
         Scanner input = new Scanner(System.in).useDelimiter("\n"); // User input scanner
         System.out.println("Enter the title:"); // Get details from user
@@ -214,8 +404,10 @@ public class Interface { // This is the class that actually runs the program.
         try {
             answer = (Integer.parseInt(input.next())) - 1;
         } catch (NumberFormatException exception) {
+
             System.out.println("> Error: Enter a valid input.");
         }
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
 }
+

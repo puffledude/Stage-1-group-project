@@ -42,7 +42,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
      * @param choices Choices of the multiple choice
      */
     public void multipleChoiceQuestionSave(String title, String topic, int answer, ArrayList<Choice> choices){
-        Mul_Choice question = new Mul_Choice(title, topic, answer);
+        Mul_Choice question = new Mul_Choice(title, topic, answer+1);
         Session session = HibernateUtil.getSessionFactory().openSession();
         try {
             session = HibernateUtil.getSessionFactory().openSession();
@@ -64,10 +64,25 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         }
 
     }
-
     /**
      * Lists all the questions in the database
      */
+    public void listAllQuizzes(){
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        String hql = "FROM QUIZ";
+        s.beginTransaction();
+        Query query =  s.createQuery(hql);
+
+        List<Quiz> results = query.list();
+        s.getTransaction().commit();
+
+        // Print results
+        for (Quiz item : results) {
+            System.out.println(item);
+        }
+        s.close();
+    }
+
     public void listAllQuestions(){
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";
@@ -84,7 +99,6 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             index ++;
         }
         s.close();
-        Interface.main(null);
     }
 
     /**
@@ -106,7 +120,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             index ++;
         }
         s.close();
-        Interface.main(null);
+
 
     }
 
@@ -129,7 +143,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
             index ++;
         }
         s.close();
-        Interface.main(null);
+
     }
 
     /**
@@ -153,7 +167,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         }
 
         s.close();
-        Interface.main(null);
+
     }
 
 
@@ -177,14 +191,6 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.close();
         return topics;  // Returns topics
     }
-    public ArrayList<Question> getQuestions() {
-        Session s = HibernateUtil.getSessionFactory().openSession();
-        String hql = "FROM QUESTION";
-        s.beginTransaction();
-        Query query = s.createQuery(hql);  // Queries Database
-        List<Question> results = query.list();
-        s.getTransaction().commit();
-        return new ArrayList<>(results);
-    }
+
 
 }
