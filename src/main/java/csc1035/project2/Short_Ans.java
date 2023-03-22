@@ -6,11 +6,13 @@ import javax.persistence.Entity;
 
 import java.util.InputMismatchException;
 import java.util.Objects;
+import java.io.Serializable;
+
 
 import static csc1035.project2.Interface.scanner;
 
 @Entity(name = "SAQUESTION")
-public class Short_Ans extends Question{
+public class Short_Ans extends Question implements Serializable{
     public Short_Ans(String title, String topic, String answer){
         super(title,topic,false);
         this.answer = answer;
