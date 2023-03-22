@@ -34,6 +34,13 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         }
     }
 
+    /**
+     * Saves a Multiple Choice Question to the database
+     * @param title Title of the question
+     * @param topic Topic of the question
+     * @param answer Answer for the question
+     * @param choices Choices of the multiple choice
+     */
     public void multipleChoiceQuestionSave(String title, String topic, int answer, ArrayList<Choice> choices){
         Mul_Choice question = new Mul_Choice(title, topic, answer+1);
         Session session = HibernateUtil.getSessionFactory().openSession();
@@ -57,7 +64,9 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         }
 
     }
-
+    /**
+     * Lists all the questions in the database
+     */
     public void listAllQuizzes(){
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUIZ";
@@ -92,6 +101,9 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.close();
     }
 
+    /**
+     * Lists all the Short Answer questions
+     */
     public void listSAQuestions(){
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM SAQUESTION";
@@ -112,6 +124,9 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
 
     }
 
+    /**
+     * List all the Multiple choice questions
+     */
     public void listMCQuestions(){
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM MCQUESTION";
@@ -131,6 +146,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
 
     }
 
+    /**
+     * Lists all questions from a given topic
+     * @param theTopic THe topic given by the user
+     */
     public void listTopicQuestions(String theTopic){
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION q where q.topic = '" + theTopic + "'";
@@ -152,6 +171,10 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
     }
 
 
+    /**
+     * Gets an Arraylist of all the topics registered in the database
+     * @return Returns an Array list of strings, each string being a topic of a question
+     */
     public ArrayList<String> getTopics() {  // Gets the topics of all questions
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";
