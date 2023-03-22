@@ -140,7 +140,7 @@ public class Interface { // This is the class that actually runs the program.
         print("[2] Randomly generated");
         validate = false;
         while (!validate) { // Asks the user to select an option until they enter a valid input.
-            validChoices = Arrays.asList("1", "2", "3", "4");
+            validChoices = Arrays.asList("1", "2");
             choice = scanner.nextLine();
             if (validChoices.contains(choice)) {
                 validate = true;
@@ -186,47 +186,19 @@ public class Interface { // This is the class that actually runs the program.
                 }
             }
             case "2" -> {
-                print("What question type(s) do you want?" +'\n'
-                 + "[1] Multiple Choice" + '\n' +
-                        "[2] Short Answer" + '\n' +
-                        "[3] Both");
-                int numQuestions = scanner.nextInt();
+                int numQuestions = questionTypeWanted();
                 switch (numQuestions){
                     case 1 -> {
-                        print("Do you only want questions of a specific topic?: "+ '\n' +
-                                "[1] Yes" + '\n' + "[2] No");
-                        int specTopic = scanner.nextInt();
+                        String specTopic = questionTopicWanted();
                         switch (specTopic){
-                            case 1 -> {
-                                String theTopic = questionTopic(db);
-                                print("Do you want only incorrect questions? "+ '\n' +
-                                    "[1] Yes" + '\n' + "[2] No");
-                                int incQuestions = scanner.nextInt();
-                                switch  (incQuestions){
-                                    case 1 -> {
-                                        Session session = HibernateUtil.getSessionFactory().openSession();
-                                        session = HibernateUtil.getSessionFactory().openSession();
-                                        session.beginTransaction();
-                                        List questions = session.createQuery("FROM MCQUESTION m WHERE m.topic '" + theTopic + "' AND m.correct = 0").list();
-                                        print(String.valueOf(questions));
-                                        print("How many questions do you want?");
-                                    }
-                                    case 2 -> {}
-                                    }
-                                    }
-
-
-                            case 2 -> {
-                                print("Do you want only incorrect questions? "+ '\n' +
-                                    "[1] Yes" + '\n' + "[2] No");
-                                int incQuestions = scanner.nextInt();
+                            case "2" -> {
+                                int incQuestions = incorrectQuestionsWanted();
                                 switch  (incQuestions){
                                     case 1 -> {
                                         Session session = HibernateUtil.getSessionFactory().openSession();
                                         session = HibernateUtil.getSessionFactory().openSession();
                                         session.beginTransaction();
                                         List questions = session.createQuery("FROM MCQUESTION m WHERE m.correct = false ").list();
-                                        print(String.valueOf(questions));
                                         print("How many questions do you want? Maximum of:" + questions.size());
                                         int numOfQuestions = scanner.nextInt();
                                         Quiz quiz = new Quiz("title");
@@ -255,12 +227,46 @@ public class Interface { // This is the class that actually runs the program.
                                         Interface.main(null);
                                     }
 
-                                    case 2 -> {}
+                                    case 2 -> {
+                                        Session session = HibernateUtil.getSessionFactory().openSession();
+                                        session = HibernateUtil.getSessionFactory().openSession();
+                                        session.beginTransaction();
+                                        List questions = session.createQuery("FROM MCQUESTION m").list();
+                                        print("How many questions do you want? Maximum of:" + questions.size());
+                                        int numOfQuestions = scanner.nextInt();
+                                        Quiz quiz = new Quiz("title");
+                                        int n = 0;
+                                        List alreadyUsed = new ArrayList();
+                                        while (n < numOfQuestions) {
+                                            print("Here");
+                                            int min = 1;
+                                            int max = questions.size() + 1;
+                                            Random random = new Random();
+                                            int randNum = random.nextInt(max - min) + min;
+                                            if (alreadyUsed.contains(randNum)){
+
+                                            }else{
+                                                Question chosenQuestion = (Question) questions.get(randNum - 1);
+                                                session.save(quiz);
+                                                quiz.getQuestions().add(chosenQuestion);
+                                                alreadyUsed.add(randNum);
+                                                n += 1;
+                                            }
+
+                                        }
+                                        session.getTransaction().commit();
+                                        session.close();
+                                        Interface.main(null);
+                                    }
                                 }
                             }
+                            default -> {
+                                print(specTopic);
+                            }
                         }
-
                     }
+
+
                     case 2 -> {
 
                     }
@@ -274,6 +280,31 @@ public class Interface { // This is the class that actually runs the program.
 
             }
         }
+    }
+
+    public static int questionTypeWanted(){
+        print("What question type(s) do you want?" +'\n'
+                + "[1] Multiple Choice" + '\n' +
+                "[2] Short Answer" + '\n' +
+                "[3] Both");
+        int numQuestions = scanner.nextInt();
+        return numQuestions;
+
+    }
+
+    public static String questionTopicWanted(){
+        scanner.nextLine();
+        print("Do you only want questions of a specific topic?: "+ '\n' +
+                "[1] Yes" + '\n' + "[2] No");
+        String specTopic = scanner.nextLine();
+        return specTopic;
+    }
+
+    public static int incorrectQuestionsWanted(){
+        print("Do you want only incorrect questions? "+ '\n' +
+                "[1] Yes" + '\n' + "[2] No");
+        int incQuestions = scanner.nextInt();
+        return incQuestions;
     }
 
     private static void generateQuiz(DB db) {
