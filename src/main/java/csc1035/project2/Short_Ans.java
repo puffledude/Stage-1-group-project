@@ -4,10 +4,17 @@ import javax.persistence.Column;
 import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
 
+import java.util.InputMismatchException;
+import java.util.Objects;
+import java.io.Serializable;
+
+
+import static csc1035.project2.Interface.scanner;
+
 @Entity(name = "SAQUESTION")
-public class Short_Ans extends Question{
+public class Short_Ans extends Question implements Serializable{
     public Short_Ans(String title, String topic, String answer){
-        super(title,topic);
+        super(title,topic,false);
         this.answer = answer;
     }
     @Column
@@ -17,7 +24,7 @@ public class Short_Ans extends Question{
 
     }
 
-    public String getExample() {
+    public String getAnswer() {
         return answer;
     }
 
@@ -32,4 +39,32 @@ public class Short_Ans extends Question{
                 ", topic=" + getTopic() +
                 '}';
     }
-}
+
+    public void takeQuestion(){
+        scanner.nextLine();
+        System.out.println(getTitle());
+        String givenAnswer = scanner.nextLine();
+        System.out.println("Your answer is: " + givenAnswer);
+
+
+            System.out.println("The actual answer is: " + getAnswer());
+            System.out.println("Did you get it right?" + '\n' +
+                    "[1] - Yes" + '\n' +
+                    "[2] - No" + '\n');
+            int answered = scanner.nextInt();
+
+                if (answered==1) {
+                    System.out.println("Good job");
+                    this.setCorrect(true);
+
+                }
+                if (answered==2) {
+                    System.out.println("Unlucky");
+                    this.setCorrect(false);
+
+                }
+            }
+
+
+    }
+

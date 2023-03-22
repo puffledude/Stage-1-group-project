@@ -3,12 +3,15 @@ package csc1035.project2;
 import javax.persistence.*;
 import java.util.Arrays;
 import java.util.*;
+import java.io.Serializable;
+
+import static csc1035.project2.Interface.scanner;
 
 @Entity(name = "MCQUESTION")
-public class Mul_Choice extends Question{  // Subclass of Question
+public class Mul_Choice extends Question implements Serializable{  // Subclass of Question
 
     public Mul_Choice(String title, String topic, int answer){  // Constructor
-        super(title,topic);  // Gets title and topic from Question
+        super(title,topic,false);  // Gets title and topic from Question
         this.answer = answer;
     }
 
@@ -51,5 +54,23 @@ public class Mul_Choice extends Question{  // Subclass of Question
                 ", topic=" + getTopic() + '\'' +
                 ", answer=" + getAnswer() + '\'' +
                 '}';
+    }
+
+    public void takeQuestion(){
+        System.out.println(getTitle());
+        int n = 1;
+        for (Choice c : getChoice()){
+            System.out.println("[" + n + "] " + c.getChoice());
+            n += 1;
+        }
+        System.out.println("What is the answer: ");
+        int givenAnswer = scanner.nextInt();
+        if (givenAnswer == this.getAnswer()){
+            System.out.println("Good job");
+            this.setCorrect(true);
+        }else{
+            System.out.println("Unlucky, the answer was " + this.getAnswer());
+            this.setCorrect(false);
+        }
     }
 }
