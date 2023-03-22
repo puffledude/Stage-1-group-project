@@ -442,6 +442,7 @@ public class Interface { // This is the class that actually runs the program.
         return specTopic;
     }
 
+
     public static int incorrectQuestionsWanted(){
         print("Do you want only incorrect questions? "+ '\n' +
                 "[1] Yes" + '\n' + "[2] No");
