@@ -5,9 +5,11 @@ import org.hibernate.query.Query;
 import org.hibernate.transform.Transformers;
 import csc1035.project2.Question;
 
-
-
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 import javax.persistence.criteria.CriteriaBuilder;
+import java.io.IOException;
 import java.util.*;
 import java.util.Arrays;
 import java.util.List;
@@ -48,7 +50,8 @@ public class Interface { // This is the class that actually runs the program.
             print("[4] Create a question");
             print("[5] Edit a question");
             print("[6] See list of questions");
-            print("[7] Exit");
+            print("[7] Output all questions to file");
+            print("[8] Exit");
 
             validate = false;
             while (!validate) { // Asks the user to select an option until they enter a valid input.
@@ -68,7 +71,8 @@ public class Interface { // This is the class that actually runs the program.
                 case "4" -> createQuestion(db);
                 case "5" -> editQuestion();
                 case "6" -> listQuestions(db);
-                case "7" -> running = false;
+                case "7" -> fileOut(db);
+                case "8" -> running=false;
             }
 
         }
@@ -629,6 +633,31 @@ public class Interface { // This is the class that actually runs the program.
             System.out.println("> Error: Enter a valid input.");
         }
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
+    }
+    public static void fileOut(DB db){
+        try{
+            File output = new File("output.txt");
+            if (output.createNewFile()){
+                System.out.println("New file created");
+                try{
+                    FileOutputStream outputting = new FileOutputStream("output.txt");
+                    ObjectOutputStream objectOut = new ObjectOutputStream(outputting);
+                    objectOut.writeObject(db.getAllQuestions());
+                    objectOut.close();
+                    System.out.println("Written to file successfully");
+                }
+                catch (Exception exception){
+                    System.out.println("An error occurred.");
+                }
+            }
+            else {
+                System.out.println("File already exists. Please remove previous output");
+            }
+        }
+        catch (IOException exception){
+            System.out.println("An error occurred");
+        }
+
     }
 }
 

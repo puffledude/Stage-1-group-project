@@ -2,10 +2,11 @@ package csc1035.project2;
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.io.Serializable;
 
 @Entity(name="QUESTION")
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Question {  // Question Class
+public class Question implements Serializable{  // Question Class
 
     @Column(name = "Correct")
     private boolean correct;
