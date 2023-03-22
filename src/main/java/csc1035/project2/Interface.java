@@ -361,9 +361,11 @@ public class Interface { // This is the class that actually runs the program.
         }
         catch (NumberFormatException exception){
             System.out.println("Invalid input");
+            choice = questionTopic(db);
         }
         if (num <= 0 || num> index){
             System.out.println("Invalid input");
+            choice = questionTopic(db);
         }
         else if (num < index){
             choice = db.getTopics().get(num-1);
