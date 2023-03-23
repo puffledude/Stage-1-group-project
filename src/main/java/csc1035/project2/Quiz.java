@@ -14,6 +14,9 @@ public class Quiz {
     @Column(name = "Title")
     private String title;
 
+    @Column(name = "Percent")
+    private float percent;
+
 
 
     @Id
@@ -47,6 +50,14 @@ public class Quiz {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public float getPercent() {
+        return percent;
+    }
+
+    public void setPercent(float percent) {
+        this.percent = percent;
     }
 
     @Override

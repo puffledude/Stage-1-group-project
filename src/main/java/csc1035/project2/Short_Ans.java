@@ -41,35 +41,30 @@ public class Short_Ans extends Question implements Serializable{
     }
 
     public void takeQuestion(){
-        int n = 0;
         scanner.nextLine();
         System.out.println(getTitle());
         String givenAnswer = scanner.nextLine();
         System.out.println("Your answer is: " + givenAnswer);
 
-        while(n==0) {
 
             System.out.println("The actual answer is: " + getAnswer());
             System.out.println("Did you get it right?" + '\n' +
                     "[1] - Yes" + '\n' +
                     "[2] - No" + '\n');
-            String answered = scanner.nextLine();
+            int answered = scanner.nextInt();
 
-                if (Objects.equals(answered, "1")) {
+                if (answered==1) {
                     System.out.println("Good job");
                     this.setCorrect(true);
-                    n = 1;
+
                 }
-                if (Objects.equals(answered, "2")) {
+                if (answered==2) {
                     System.out.println("Unlucky");
                     this.setCorrect(false);
-                    n = 1;
-                } else {
-                    System.out.println("Enter a valid input");
 
                 }
             }
 
 
     }
-}
+
