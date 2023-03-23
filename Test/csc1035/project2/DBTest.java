@@ -1,12 +1,15 @@
 package csc1035.project2;
 
 
+import java.rmi.server.RemoteServer;
 import java.util.ArrayList;
 
 import org.hibernate.Session;
 
 
 import junit.framework.TestCase;
+import org.junit.Assert;
+
 //public class DB extends DBTest {}
 public class DBTest extends TestCase {
 
@@ -58,6 +61,36 @@ public class DBTest extends TestCase {
     }
 
     public void testListAllQuizzes() {
+        Quiz quiz1 = new Quiz("Quiz 1");
+        Quiz quiz2 = new Quiz("Quiz 2");
+
+        // Save quizzes to database
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        session.beginTransaction();
+        session.save(quiz1);
+        session.save(quiz2);
+        session.getTransaction().commit();
+
+        // Call method to list all quizzes
+        new DB();
+        DB.listAllQuizzes();
+
+        // Hopefully Verifies that quizzes were printed to console
+        RemoteServer systemOutRule;
+        String consoleOutput = systemOutRule.getLog();
+        Assert Assert;
+        Assert.assertTrue(consoleOutput.contains("[1] Quiz 1"));
+        Assert.assertTrue(consoleOutput.contains("[2] Quiz 2"));
+
+        // Clean up
+        session.beginTransaction();
+        session.delete(quiz1);
+        session.delete(quiz2);
+        session.getTransaction().commit();
+        session.close();
+    }
+}
+
     }
 }
     }
