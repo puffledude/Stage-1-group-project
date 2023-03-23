@@ -631,7 +631,7 @@ public class Interface { // This is the class that actually runs the program.
      * Code inspired by this tutorial: <a href="https://examples.javacodegeeks.com/java-development/core-java/io/fileoutputstream/how-to-write-an-object-to-file-in-java/">...</a>
      * @param db Instance of the DB class
      */
-    public static void fileOut(DB db){
+    public static void fileOut(DB db){ // Adapted from this tutorial: https://examples.javacodegeeks.com/java-development/core-java/io/fileoutputstream/how-to-write-an-object-to-file-in-java
         try{
             File output = new File("output.txt");  // Creates a new file called output.txt
             if (output.createNewFile()){  // If successful, move on
