@@ -41,7 +41,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
      * @param answer Answer for the question
      * @param choices Choices of the multiple choice
      */
-    public void multipleChoiceQuestionSave(String title, String topic, int answer, ArrayList<Choice> choices){
+    public void multipleChoiceQuestionSave(String title, String topic, int answer, ArrayList<Choice> choices){ // Function for saving multiple choice questions
         Mul_Choice question = new Mul_Choice(title, topic, answer+1);
         Session session = HibernateUtil.getSessionFactory().openSession();
         try {
@@ -85,7 +85,7 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.close();
     }
 
-    public void listAllQuestions(){
+    public void listAllQuestions(){ // Function for listing all the questions to the user
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";
         s.beginTransaction();
@@ -193,6 +193,11 @@ public class DB {  // Acts as a DB manager. Methods to access the database go he
         s.close();
         return topics;  // Returns topics
     }
+
+    /**
+     * Function for getting all questions from the database for presenting to the user, editing, etc.
+     *
+     */
     public ArrayList<Question> getAllQuestions(){
         Session s = HibernateUtil.getSessionFactory().openSession();
         String hql = "FROM QUESTION";

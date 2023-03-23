@@ -83,7 +83,7 @@ public class Interface { // This is the class that actually runs the program.
      * Method to list all questions in the database
      * @param db Instance of the DB class
      */
-    private static void listQuestions(DB db) {
+    private static void listQuestions(DB db) { // Function to list questions to the user
 
         print("----------------------------------------");
         print("Please select which questions to list:");
@@ -103,7 +103,7 @@ public class Interface { // This is the class that actually runs the program.
             }
         }
 
-        switch (choice) {
+        switch (choice) { // Switch case for the choices the user may choose
             case "1" -> {
                 db.listMCQuestions();
                 Interface.main(null);
@@ -137,7 +137,7 @@ public class Interface { // This is the class that actually runs the program.
         db.listTopicQuestions(choice);
     }
 
-    private static void createQuiz(DB db) {
+    private static void createQuiz(DB db) { // Function for creating Quiz
         print("----------------------------------------");
         print("What type of quiz do you want to make?:");
         print("[1] Custom Quiz");
@@ -152,7 +152,7 @@ public class Interface { // This is the class that actually runs the program.
                 print("> Error: Enter a valid input.");
             }
         }
-        switch (choice) {
+        switch (choice) { // Switch case for the type of quiz the user wants to create
             case "1" -> {
                 Session session = HibernateUtil.getSessionFactory().openSession();
                 try {
@@ -162,7 +162,7 @@ public class Interface { // This is the class that actually runs the program.
                     System.out.println("What is the title for this quiz: ");
                     String title = scanner.nextLine();
                     Quiz quiz = new Quiz(title);
-                    while (n == 0) {
+                    while (n == 0) { // Loop for the number of questions
                         db.listAllQuestions();
                         print("Input the number of the question or input 0 to cancel");
                         int questionWanted = scanner.nextInt();
@@ -189,7 +189,7 @@ public class Interface { // This is the class that actually runs the program.
                     session.close();
                 }
             }
-            case "2" -> {
+            case "2" -> { // Case 2 being a randomly generated quiz with a random amount of questions
                 int numQuestions = questionTypeWanted();
                 switch (numQuestions){
                     case 1 -> {
@@ -222,10 +222,6 @@ public class Interface { // This is the class that actually runs the program.
                                         String title = scanner.nextLine();
                                         Quiz quiz = new Quiz(title);
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
-
-
-
-
                                     }
                                 }
                             }
@@ -264,8 +260,6 @@ public class Interface { // This is the class that actually runs the program.
                             }
                         }
                     }
-
-
                     case 2 -> {
                         int specTopic = questionTopicWanted();
                         switch (specTopic) {
@@ -284,7 +278,6 @@ public class Interface { // This is the class that actually runs the program.
                                         Quiz quiz = new Quiz(title);
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
                                     }
-
                                     case 2 -> {
                                         Session session = HibernateUtil.getSessionFactory().openSession();
                                         session = HibernateUtil.getSessionFactory().openSession();
@@ -296,8 +289,6 @@ public class Interface { // This is the class that actually runs the program.
                                         String title = scanner.nextLine();
                                         Quiz quiz = new Quiz(title);
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
-
-
                                     }
                                 }
                             }
@@ -316,7 +307,6 @@ public class Interface { // This is the class that actually runs the program.
                                         String title = scanner.nextLine();
                                         Quiz quiz = new Quiz(title);
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
-
                                     }
                                     case 2 -> {
                                         Session session = HibernateUtil.getSessionFactory().openSession();
@@ -331,8 +321,6 @@ public class Interface { // This is the class that actually runs the program.
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
                                     }
                                 }
-
-
                             }
                         }
                     }
@@ -354,7 +342,6 @@ public class Interface { // This is the class that actually runs the program.
                                         Quiz quiz = new Quiz(title);
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
                                     }
-
                                     case 2 -> {
                                         Session session = HibernateUtil.getSessionFactory().openSession();
                                         session = HibernateUtil.getSessionFactory().openSession();
@@ -366,8 +353,6 @@ public class Interface { // This is the class that actually runs the program.
                                         String title = scanner.nextLine();
                                         Quiz quiz = new Quiz(title);
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
-
-
                                     }
                                 }
                             }
@@ -386,7 +371,6 @@ public class Interface { // This is the class that actually runs the program.
                                         String title = scanner.nextLine();
                                         Quiz quiz = new Quiz(title);
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
-
                                     }
                                     case 2 -> {
                                         Session session = HibernateUtil.getSessionFactory().openSession();
@@ -401,8 +385,6 @@ public class Interface { // This is the class that actually runs the program.
                                         createRandomQuiz(numOfQuestions, questions, quiz, session);
                                     }
                                 }
-
-
                             }
                         }
 
@@ -410,10 +392,7 @@ public class Interface { // This is the class that actually runs the program.
                     default -> {
                         print("Invalid option");
                     }
-
-
                 }
-
             }
         }
     }
@@ -425,7 +404,6 @@ public class Interface { // This is the class that actually runs the program.
                 "[3] Both");
         int numQuestions = scanner.nextInt();
         return numQuestions;
-
     }
 
     public static int questionTopicWanted(){
