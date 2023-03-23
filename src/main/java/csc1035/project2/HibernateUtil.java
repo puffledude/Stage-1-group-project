@@ -7,6 +7,10 @@ import org.hibernate.cfg.Configuration;
 public class HibernateUtil {
     private static final SessionFactory sessionFactory = buildSessionFactory();
 
+    /**
+     * Creates Hibernate session factory
+     * @return Returns the session factory
+     */
     private static SessionFactory buildSessionFactory() {
 
         try {
