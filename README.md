@@ -1,5 +1,6 @@
 CSC1035 Project 2 (Team Project)
 ================================
+<h3>Team 07 <br>(Joshua Brooks, Joe Derrett, Alexander Frew, Ishan Frew, Ishan Kalra, Alexander Lines)  </h3>
 ***
 This is a program to: Create, Delete, Edit, and Play a quiz dependent on certain parameters that the user defined, this
 section will go over a basic overview of the program and then into more detail about each part of the program, its
@@ -34,5 +35,4 @@ How to use the program:
 option if they do wish
 5) If not, they will choose option 8) and exit the program (Thanks for using our quiz project!)
 ***
-
 
