@@ -13,6 +13,12 @@ import static csc1035.project2.Interface.scanner;
 
 @Entity(name = "SAQUESTION")
 public class Short_Ans extends Question implements Serializable{
+    /**
+     * Constructor for the Short_Ans class
+     * @param title String: Title of the question
+     * @param topic String: Topic of the question
+     * @param answer String: Answer of the question
+     */
     public Short_Ans(String title, String topic, String answer){
         super(title,topic,false);
         this.answer = answer;
@@ -24,14 +30,26 @@ public class Short_Ans extends Question implements Serializable{
 
     }
 
+    /**
+     * Gets the Answer
+     * @return Returns the answer
+     */
     public String getAnswer() {
         return answer;
     }
 
-    public void setExample(String example) {
+    /**
+     * Sets the answer
+     * @param answer New input answer
+     */
+    public void setAnswer(String answer) {
         this.answer = answer;
     }
 
+    /**
+     * To String override method
+     * @return Returns a string with the details of the object instance
+     */
     @Override
     public String toString() {
         return "ShortAns{" +
@@ -40,6 +58,9 @@ public class Short_Ans extends Question implements Serializable{
                 '}';
     }
 
+    /**
+     * Method to take the question
+     */
     public void takeQuestion(){
         scanner.nextLine();
         System.out.println(getTitle());
