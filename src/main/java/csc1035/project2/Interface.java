@@ -625,27 +625,33 @@ public class Interface { // This is the class that actually runs the program.
         }
         db.multipleChoiceQuestionSave(title, topic, answer, choices);
     }
+
+    /**
+     * Method to output all the questions to a file
+     * Code inspired by this tutorial: <a href="https://examples.javacodegeeks.com/java-development/core-java/io/fileoutputstream/how-to-write-an-object-to-file-in-java/">...</a>
+     * @param db Instance of the DB class
+     */
     public static void fileOut(DB db){
         try{
-            File output = new File("output.txt");
-            if (output.createNewFile()){
+            File output = new File("output.txt");  // Creates a new file called output.txt
+            if (output.createNewFile()){  // If successful, move on
                 System.out.println("New file created");
                 try{
                     FileOutputStream outputting = new FileOutputStream("output.txt");
                     ObjectOutputStream objectOut = new ObjectOutputStream(outputting);
-                    objectOut.writeObject(db.getAllQuestions());
-                    objectOut.close();
+                    objectOut.writeObject(db.getAllQuestions()); // Serializes list of questions and writes them to file.
+                    objectOut.close();  // Closes connection
                     System.out.println("Written to file successfully");
                 }
-                catch (Exception exception){
+                catch (Exception exception){  // Error catching
                     System.out.println("An error occurred.");
                 }
             }
-            else {
+            else {  // If the file already exists, prompt user to remove it
                 System.out.println("File already exists. Please remove previous output");
             }
         }
-        catch (IOException exception){
+        catch (IOException exception){  // Catch potential IO exceptions
             System.out.println("An error occurred");
         }
 
