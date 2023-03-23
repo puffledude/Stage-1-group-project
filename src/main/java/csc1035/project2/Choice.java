@@ -21,6 +21,10 @@ public class Choice {
     private Mul_Choice mul_choice;
 
 
+    /**
+     * Constructor for the choice class
+     * @param choice String: Potential answer for a Multiple choice question
+     */
     public Choice(String choice){  // Constructor
         this.choice = choice;
     }
@@ -38,18 +42,29 @@ public class Choice {
         this.mul_choice = mul_choice;
     }
 
+    /**
+     * Gets the choice
+     * @return Returns a string which contains the choice
+     */
     public String getChoice() {
         return choice;
     }  // Getter and setter
 
+    /**
+     * Sets the choice
+     * @param choice The new, updated choice
+     */
     public void setChoice(String choice) {
         this.choice = choice;
     }
 
 
-
+    /**
+     * toString override
+     * @return Returns a string with the details of the choice
+     */
     @Override
-    public String toString() {  // To string overide
+    public String toString() {  // To string override
         return "Choice{" +
                 "choice='" + choice + '\'' +
                 '}';
