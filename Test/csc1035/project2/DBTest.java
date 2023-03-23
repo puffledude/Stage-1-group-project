@@ -1,19 +1,22 @@
 package csc1035.project2;
 
 import org.hibernate.Session;
-import org.junit.Test;
+
 
 import junit.framework.TestCase;
-public class DB extends DBTest {}
-    public class DBTest extends TestCase {
+//public class DB extends DBTest {}
+public class DBTest extends TestCase {
 
-        public void testShortAnsQuestionSave() {
-            String title = "What is the Biggest continent?";
-            String topic = "Geography";
-            String answer = "Asia";
+    public void testShortAnsQuestionSave() {
+        String title = "What is the Biggest continent?";
+        String topic = "Geography";
+        String answer = "Asia";
 
-            // unable to call method
-            shortAnsQuestionSave(title, topic, answer);
+        DB db = new DB();
+
+
+        db.shortAnsQuestionSave(title, topic, answer);
+
 
             // Verifies that the question was saved in the database
             Session session = HibernateUtil.getSessionFactory().openSession();
@@ -27,3 +30,4 @@ public class DB extends DBTest {}
             assertEquals(answer, question.getAnswer());  // Verifies that the question has the correct answer
         }
     }
+
